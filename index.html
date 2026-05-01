@@ -10,13 +10,10 @@
   :root {
     --saffron: #FF6F00;
     --turmeric: #FFA000;
-    --cream: #FFF8E1;
     --leaf: #2E7D32;
     --leaf-light: #4CAF50;
-    --cardamom: #5D4037;
     --mint: #00897B;
     --dawn: #7B1FA2;
-    --fruit: #E91E63;
     --shadow: rgba(0,0,0,0.08);
     --radius: 16px;
   }
@@ -26,126 +23,82 @@
   body {
     font-family: 'Poppins', sans-serif;
     background: linear-gradient(135deg, #FFF8E1 0%, #FFF3E0 50%, #E8F5E9 100%);
-    min-height: 100vh;
-    color: #333;
+    min-height: 100vh; color: #333;
   }
 
   .header {
     background: linear-gradient(135deg, var(--saffron), var(--turmeric));
-    padding: 20px 40px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 20px rgba(255,111,0,0.3);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    padding: 18px 40px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 0 4px 20px rgba(255,111,0,0.3); position: sticky; top: 0; z-index: 100;
   }
-
-  .header h1 { color: white; font-size: 24px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,0.15); }
-  .header h1 .sub { font-weight: 300; font-size: 13px; display: block; opacity: 0.9; }
-
+  .header h1 { color: white; font-size: 22px; font-weight: 800; }
+  .header h1 .sub { font-weight: 300; font-size: 12px; display: block; opacity: 0.9; }
   .header-controls { display: flex; gap: 10px; align-items: center; }
 
   .lang-toggle {
     background: white; border: none; padding: 8px 18px; border-radius: 50px;
-    font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 13px;
+    font-family: 'Poppins'; font-weight: 600; font-size: 13px;
     color: var(--saffron); cursor: pointer; transition: all 0.3s;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
   }
   .lang-toggle:hover { transform: scale(1.05); }
 
   .print-btn {
     background: rgba(255,255,255,0.25); border: 2px solid white; padding: 8px 18px;
-    border-radius: 50px; font-family: 'Poppins', sans-serif; font-weight: 600;
-    font-size: 13px; color: white; cursor: pointer; transition: all 0.3s;
+    border-radius: 50px; font-family: 'Poppins'; font-weight: 600; font-size: 13px;
+    color: white; cursor: pointer; transition: all 0.3s;
   }
   .print-btn:hover { background: white; color: var(--saffron); }
 
-  /* Expert banner */
   .expert-banner {
-    background: linear-gradient(135deg, #1B5E20, #2E7D32);
-    color: white;
-    padding: 12px 40px;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
+    background: linear-gradient(135deg, #1B5E20, #2E7D32); color: white;
+    padding: 10px 40px; font-size: 11px; display: flex; align-items: center;
+    gap: 10px; flex-wrap: wrap; justify-content: center;
   }
-  .expert-banner strong { font-size: 13px; }
-  .expert-tag {
-    background: rgba(255,255,255,0.15);
-    padding: 3px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    white-space: nowrap;
-  }
+  .expert-banner strong { font-size: 12px; }
+  .expert-tag { background: rgba(255,255,255,0.15); padding: 2px 10px; border-radius: 20px; font-size: 10px; white-space: nowrap; }
 
-  /* Plant counter */
-  .plant-counter {
-    background: white;
-    padding: 14px 40px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 20px;
-    box-shadow: 0 2px 8px var(--shadow);
-    flex-wrap: wrap;
+  .stats-bar {
+    background: white; padding: 12px 40px; display: flex; justify-content: center;
+    align-items: center; gap: 28px; box-shadow: 0 2px 8px var(--shadow); flex-wrap: wrap;
   }
-  .plant-counter .pc-label { font-size: 13px; font-weight: 600; color: #555; }
-  .plant-counter .pc-bar {
-    flex: 1; max-width: 300px; height: 10px; background: #E8F5E9;
-    border-radius: 10px; overflow: hidden; position: relative;
-  }
-  .plant-counter .pc-fill {
-    height: 100%; background: linear-gradient(90deg, var(--leaf), var(--leaf-light));
-    border-radius: 10px; transition: width 0.5s;
-  }
-  .plant-counter .pc-count { font-size: 18px; font-weight: 800; color: var(--leaf); }
-  .plant-counter .pc-target { font-size: 12px; color: #999; }
+  .stat { text-align: center; }
+  .stat .s-val { font-size: 22px; font-weight: 800; color: var(--leaf); }
+  .stat .s-label { font-size: 10px; color: #999; font-weight: 500; }
+  .stat.protein .s-val { color: #1565C0; }
+  .stat.plants .s-val { color: var(--leaf); }
+  .stat.fermented .s-val { color: #C2185B; }
 
-  /* Legend */
   .legend {
-    display: flex; justify-content: center; gap: 16px; padding: 10px 40px;
+    display: flex; justify-content: center; gap: 14px; padding: 8px 40px;
     background: #FAFAFA; flex-wrap: wrap; border-bottom: 1px solid #f0f0f0;
   }
-  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; color: #666; }
-  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; color: #666; }
+  .legend-dot { width: 9px; height: 9px; border-radius: 50%; }
 
-  /* Day Tabs */
   .day-tabs {
-    display: flex; justify-content: center; gap: 6px; padding: 18px 20px 6px; flex-wrap: wrap;
+    display: flex; justify-content: center; gap: 6px; padding: 16px 20px 6px; flex-wrap: wrap;
   }
   .day-tab {
-    padding: 8px 18px; border: 2px solid var(--turmeric); background: white;
-    border-radius: 50px; font-family: 'Poppins', sans-serif; font-weight: 600;
-    font-size: 13px; color: var(--saffron); cursor: pointer; transition: all 0.3s;
+    padding: 7px 16px; border: 2px solid var(--turmeric); background: white;
+    border-radius: 50px; font-family: 'Poppins'; font-weight: 600; font-size: 12px;
+    color: var(--saffron); cursor: pointer; transition: all 0.3s;
   }
   .day-tab:hover { background: #FFF3E0; transform: translateY(-2px); }
-  .day-tab.active {
-    background: var(--saffron); color: white;
-    box-shadow: 0 4px 15px rgba(255,111,0,0.4); transform: translateY(-2px);
-  }
+  .day-tab.active { background: var(--saffron); color: white; box-shadow: 0 4px 15px rgba(255,111,0,0.4); transform: translateY(-2px); }
 
-  /* View toggle */
-  .view-toggle { display: flex; justify-content: center; padding: 10px; gap: 8px; }
+  .view-toggle { display: flex; justify-content: center; padding: 8px; gap: 8px; }
   .view-btn {
-    padding: 7px 16px; border: 1px solid #ddd; background: white; border-radius: 8px;
-    font-family: 'Poppins', sans-serif; font-size: 12px; cursor: pointer;
-    transition: all 0.2s; color: #666;
+    padding: 6px 14px; border: 1px solid #ddd; background: white; border-radius: 8px;
+    font-family: 'Poppins'; font-size: 11px; cursor: pointer; color: #666;
   }
   .view-btn.active { background: var(--leaf); color: white; border-color: var(--leaf); }
 
-  .content { padding: 12px 40px 40px; max-width: 1400px; margin: 0 auto; }
+  .content { padding: 10px 40px 40px; max-width: 1400px; margin: 0 auto; }
 
   .day-view { display: none; }
   .day-view.active { display: block; }
 
-  .meal-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
-  }
+  .meal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
 
   .meal-card {
     background: white; border-radius: var(--radius); overflow: hidden;
@@ -154,36 +107,40 @@
   .meal-card:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
 
   .meal-card-header {
-    padding: 12px 16px; color: white; font-weight: 700; font-size: 14px;
+    padding: 10px 14px; color: white; font-weight: 700; font-size: 13px;
     display: flex; align-items: center; gap: 8px;
   }
   .meal-card-header .time {
-    margin-left: auto; font-weight: 400; font-size: 11px; opacity: 0.9;
+    margin-left: auto; font-weight: 400; font-size: 10px; opacity: 0.9;
     background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 20px;
+  }
+  .meal-card-header .protein-badge {
+    margin-left: 6px; background: rgba(255,255,255,0.3); padding: 2px 8px;
+    border-radius: 20px; font-size: 10px; font-weight: 600;
   }
 
   .dawn-header { background: linear-gradient(135deg, #7B1FA2, #9C27B0); }
   .breakfast-header { background: linear-gradient(135deg, #FF8F00, #FFB300); }
-  .midmorning-header { background: linear-gradient(135deg, #E91E63, #F06292); }
   .lunch-header { background: linear-gradient(135deg, var(--leaf), var(--leaf-light)); }
   .snack-header { background: linear-gradient(135deg, var(--mint), #26A69A); }
   .dinner-header { background: linear-gradient(135deg, #5D4037, #795548); }
 
-  .meal-items { padding: 12px 16px; }
+  .meal-items { padding: 10px 14px; }
 
   .meal-item {
-    display: flex; align-items: flex-start; gap: 10px; padding: 8px 0;
+    display: flex; align-items: flex-start; gap: 10px; padding: 7px 0;
     border-bottom: 1px solid #f0f0f0;
   }
   .meal-item:last-child { border-bottom: none; }
 
-  .item-emoji { font-size: 22px; min-width: 28px; text-align: center; }
+  .item-emoji { font-size: 20px; min-width: 26px; text-align: center; }
   .item-details { flex: 1; }
-  .item-name { font-weight: 600; font-size: 14px; color: #333; }
+  .item-name { font-weight: 600; font-size: 13px; color: #333; display: flex; align-items: center; gap: 6px; }
+  .item-name .prot { font-size: 10px; font-weight: 700; color: #1565C0; background: #E3F2FD; padding: 1px 6px; border-radius: 10px; }
   .item-desc { font-size: 11px; color: #888; margin-top: 1px; }
   .item-tags { display: flex; gap: 3px; margin-top: 3px; flex-wrap: wrap; }
 
-  .tag { font-size: 9px; padding: 1px 7px; border-radius: 20px; font-weight: 600; }
+  .tag { font-size: 9px; padding: 1px 6px; border-radius: 20px; font-weight: 600; }
   .tag-probiotic { background: #F3E5F5; color: #7B1FA2; }
   .tag-prebiotic { background: #E8F5E9; color: var(--leaf); }
   .tag-antiinflam { background: #FFF3E0; color: var(--saffron); }
@@ -193,20 +150,15 @@
   .tag-fermented { background: #FCE4EC; color: #C2185B; }
   .tag-millet { background: #E0F2F1; color: #00695C; }
   .tag-sprouted { background: #DCEDC8; color: #33691E; }
+  .tag-continental { background: #E8EAF6; color: #3F51B5; }
 
-  /* Expert tip */
   .expert-tip {
     background: linear-gradient(135deg, #FFF8E1, #FFF3E0);
-    border-left: 4px solid var(--saffron);
-    padding: 12px 16px;
-    margin-top: 16px;
-    border-radius: 0 var(--radius) var(--radius) 0;
-    font-size: 12px;
-    color: #555;
+    border-left: 4px solid var(--saffron); padding: 10px 14px; margin-top: 14px;
+    border-radius: 0 var(--radius) var(--radius) 0; font-size: 12px; color: #555;
   }
   .expert-tip strong { color: var(--saffron); }
 
-  /* Week Overview */
   .week-view { display: none; overflow-x: auto; }
   .week-view.active { display: block; }
 
@@ -216,7 +168,7 @@
     box-shadow: 0 4px 20px var(--shadow); min-width: 900px;
   }
   .week-table th {
-    padding: 12px 10px; text-align: left; font-size: 11px; font-weight: 700;
+    padding: 10px 8px; text-align: left; font-size: 10px; font-weight: 700;
     text-transform: uppercase; letter-spacing: 0.5px;
   }
   .week-table th:first-child { background: #F5F5F5; color: #666; }
@@ -227,55 +179,46 @@
   .week-table th.dinner-col { background: #EFEBE9; color: #5D4037; }
 
   .week-table td {
-    padding: 10px; font-size: 11px; border-bottom: 1px solid #f5f5f5;
+    padding: 8px; font-size: 11px; border-bottom: 1px solid #f5f5f5;
     vertical-align: top; line-height: 1.5;
   }
   .week-table tr:last-child td { border-bottom: none; }
-  .week-table td:first-child {
-    font-weight: 700; color: var(--saffron); white-space: nowrap; background: #FFFDE7;
-  }
+  .week-table td:first-child { font-weight: 700; color: var(--saffron); white-space: nowrap; background: #FFFDE7; }
   .week-table tr:hover td { background: #FFFDE7; }
-  .week-table tr:hover td:first-child { background: #FFF8E1; }
 
   .mini-item { margin-bottom: 2px; }
   .mini-item .mi-emoji { margin-right: 3px; }
   .mini-item .mi-name { font-weight: 500; }
 
-  /* Principles panel */
   .principles {
-    background: white; border-radius: var(--radius); padding: 24px;
-    margin-top: 20px; box-shadow: 0 4px 20px var(--shadow);
+    background: white; border-radius: var(--radius); padding: 20px;
+    margin-top: 16px; box-shadow: 0 4px 20px var(--shadow);
   }
-  .principles h3 { color: var(--leaf); margin-bottom: 12px; font-size: 16px; }
-  .principles-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px;
-  }
+  .principles h3 { color: var(--leaf); margin-bottom: 10px; font-size: 15px; }
+  .principles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
   .principle-card {
-    background: #F9FBE7; border-radius: 12px; padding: 12px 16px;
+    background: #F9FBE7; border-radius: 12px; padding: 10px 14px;
     border-left: 3px solid var(--leaf-light);
   }
-  .principle-card .p-title { font-weight: 700; font-size: 13px; color: #333; margin-bottom: 4px; }
-  .principle-card .p-desc { font-size: 11px; color: #666; line-height: 1.5; }
-  .principle-card .p-expert { font-size: 10px; color: #999; margin-top: 4px; font-style: italic; }
+  .principle-card .p-title { font-weight: 700; font-size: 12px; color: #333; margin-bottom: 3px; }
+  .principle-card .p-desc { font-size: 10px; color: #666; line-height: 1.5; }
+  .principle-card .p-expert { font-size: 9px; color: #999; margin-top: 3px; font-style: italic; }
 
-  .footer {
-    text-align: center; padding: 20px; color: #999; font-size: 11px;
-  }
+  .footer { text-align: center; padding: 16px; color: #999; font-size: 10px; }
 
   @media print {
-    .header-controls, .day-tabs, .view-toggle, .legend, .expert-banner, .plant-counter { display: none !important; }
+    .header-controls, .day-tabs, .view-toggle, .legend, .expert-banner, .stats-bar { display: none !important; }
     .header { position: static; }
     .meal-card { break-inside: avoid; box-shadow: none; border: 1px solid #ddd; }
     body { background: white; }
   }
-
   @media (max-width: 768px) {
     .header { padding: 14px 16px; flex-direction: column; gap: 10px; }
-    .content { padding: 12px; }
+    .content { padding: 10px 12px 30px; }
     .meal-grid { grid-template-columns: 1fr; }
-    .day-tab { padding: 6px 12px; font-size: 11px; }
-    .expert-banner { padding: 10px 16px; }
-    .plant-counter { padding: 10px 16px; }
+    .day-tab { padding: 6px 10px; font-size: 10px; }
+    .expert-banner, .stats-bar, .plant-counter { padding: 8px 12px; }
+    .stats-bar { gap: 16px; }
   }
 </style>
 </head>
@@ -284,7 +227,7 @@
 <div class="header">
   <h1>
     <span data-en="Gut Health Weekly Menu" data-hi="गट हेल्थ हफ़्ते का मेनू">Gut Health Weekly Menu</span>
-    <span class="sub" data-en="Expert-Backed Vegetarian | Prebiotic + Probiotic + Anti-inflammatory" data-hi="एक्सपर्ट-बेस्ड शाकाहारी | प्रीबायोटिक + प्रोबायोटिक + एंटी-इंफ्लेमेटरी">Expert-Backed Vegetarian | Prebiotic + Probiotic + Anti-inflammatory</span>
+    <span class="sub" data-en="High Protein Vegetarian | Continental + Indian | No Sugar" data-hi="हाई प्रोटीन शाकाहारी | कॉन्टिनेंटल + इंडियन | बिना चीनी">High Protein Vegetarian | Continental + Indian | No Sugar</span>
   </h1>
   <div class="header-controls">
     <button class="lang-toggle" onclick="toggleLang()">हिन्दी में देखें</button>
@@ -293,38 +236,34 @@
 </div>
 
 <div class="expert-banner">
-  <strong data-en="Based on research from:" data-hi="इन एक्सपर्ट्स की रिसर्च पर आधारित:">Based on research from:</strong>
+  <strong data-en="Based on:" data-hi="आधारित:">Based on:</strong>
   <span class="expert-tag">Luke Coutinho</span>
   <span class="expert-tag">Rujuta Diwekar</span>
   <span class="expert-tag">Dr. Dixa Bhavsar</span>
   <span class="expert-tag">Munmun Ganeriwal</span>
-  <span class="expert-tag">Dr. Siddhant Bhargava</span>
   <span class="expert-tag">Dr. Megan Rossi</span>
   <span class="expert-tag">Ryan Fernando</span>
 </div>
 
-<div class="plant-counter">
-  <span class="pc-label" data-en="Weekly Plant Diversity" data-hi="हफ़्ते में पौधों की विविधता">Weekly Plant Diversity</span>
-  <div class="pc-bar"><div class="pc-fill" id="plantFill"></div></div>
-  <span class="pc-count" id="plantCount">0</span>
-  <span class="pc-target" data-en="/ 30+ target (Dr. Megan Rossi)" data-hi="/ 30+ लक्ष्य (डॉ. मेगन रोसी)">/ 30+ target (Dr. Megan Rossi)</span>
+<div class="stats-bar">
+  <div class="stat protein"><div class="s-val" id="proteinCount">0g</div><div class="s-label" data-en="Avg Daily Protein" data-hi="औसत दैनिक प्रोटीन">Avg Daily Protein</div></div>
+  <div class="stat plants"><div class="s-val" id="plantCount">0</div><div class="s-label" data-en="Plants / Week (Target: 30+)" data-hi="पौधे / हफ़्ता (लक्ष्य: 30+)">Plants / Week (Target: 30+)</div></div>
+  <div class="stat fermented"><div class="s-val" id="fermentedCount">0</div><div class="s-label" data-en="Fermented Foods / Week" data-hi="फ़रमेंटेड फ़ूड / हफ़्ता">Fermented Foods / Week</div></div>
 </div>
 
 <div class="legend">
   <div class="legend-item"><div class="legend-dot" style="background:#7B1FA2"></div><span data-en="Morning Ritual" data-hi="सुबह की दिनचर्या">Morning Ritual</span></div>
   <div class="legend-item"><div class="legend-dot" style="background:#FF8F00"></div><span data-en="Breakfast" data-hi="नाश्ता">Breakfast</span></div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--leaf)"></div><span data-en="Lunch (Thali)" data-hi="दोपहर (थाली)">Lunch (Thali)</span></div>
-  <div class="legend-item"><div class="legend-dot" style="background:var(--mint)"></div><span data-en="4 PM Meal" data-hi="4 बजे का नाश्ता">4 PM Meal</span></div>
-  <div class="legend-item"><div class="legend-dot" style="background:#5D4037"></div><span data-en="Early Dinner" data-hi="जल्दी रात का खाना">Early Dinner</span></div>
-  <div class="legend-item"><span class="tag tag-probiotic">Probiotic</span></div>
-  <div class="legend-item"><span class="tag tag-prebiotic">Prebiotic</span></div>
-  <div class="legend-item"><span class="tag tag-antiinflam">Anti-inflam</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--leaf)"></div><span data-en="Lunch" data-hi="दोपहर">Lunch</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--mint)"></div><span data-en="4 PM Meal" data-hi="4 बजे का खाना">4 PM Meal</span></div>
+  <div class="legend-item"><div class="legend-dot" style="background:#5D4037"></div><span data-en="Early Dinner" data-hi="जल्दी डिनर">Early Dinner</span></div>
+  <div class="legend-item"><span class="tag tag-continental">Continental</span></div>
+  <div class="legend-item"><span class="tag tag-protein">Protein</span></div>
   <div class="legend-item"><span class="tag tag-fermented">Fermented</span></div>
-  <div class="legend-item"><span class="tag tag-millet">Millet</span></div>
+  <div class="legend-item"><span class="tag tag-prebiotic">Prebiotic</span></div>
 </div>
 
 <div class="day-tabs" id="dayTabs"></div>
-
 <div class="view-toggle">
   <button class="view-btn active" onclick="setView('day')" data-en="Day View" data-hi="दिन का मेनू" id="dayViewBtn">Day View</button>
   <button class="view-btn" onclick="setView('week')" data-en="Week Overview" data-hi="पूरे हफ़्ते का मेनू" id="weekViewBtn">Week Overview</button>
@@ -333,14 +272,13 @@
 <div class="content">
   <div class="day-view active" id="dayContent"></div>
   <div class="week-view" id="weekContent"></div>
-
   <div class="principles" id="principlesPanel">
-    <h3 data-en="Core Gut Health Principles" data-hi="गट हेल्थ के मूल सिद्धांत">Core Gut Health Principles</h3>
+    <h3 data-en="Core Principles" data-hi="मूल सिद्धांत">Core Principles</h3>
     <div class="principles-grid" id="principlesGrid"></div>
   </div>
 </div>
 
-<div class="footer" data-en="100% Vegetarian | Soaked dals & grains | Cold-pressed oils & ghee only | No refined oils or processed food" data-hi="100% शाकाहारी | भिगोई हुई दालें और अनाज | कच्ची घानी तेल और घी | कोई रिफाइंड तेल या प्रोसेस्ड फ़ूड नहीं">100% Vegetarian | Soaked dals & grains | Cold-pressed oils & ghee only | No refined oils or processed food</div>
+<div class="footer" data-en="100% Vegetarian | No sugar/sweets | Soaked dals & grains | Cold-pressed oils & ghee only | High protein for training" data-hi="100% शाकाहारी | बिना चीनी/मिठाई | भिगोई दालें | कच्ची घानी तेल और घी | जिम ट्रेनिंग के लिए हाई प्रोटीन">100% Vegetarian | No sugar/sweets | Soaked dals & grains | Cold-pressed oils & ghee only | High protein for training</div>
 
 <script>
 let currentLang = 'en';
@@ -360,283 +298,279 @@ const days = [
 const mealLabels = {
   dawn: { en: 'Morning Ritual', hi: 'सुबह की दिनचर्या', time: '6:30 AM', headerClass: 'dawn-header' },
   breakfast: { en: 'Breakfast', hi: 'नाश्ता', time: '8:30 AM', headerClass: 'breakfast-header' },
-  lunch: { en: 'Lunch — Full Thali', hi: 'दोपहर — पूरी थाली', time: '12:30 PM', headerClass: 'lunch-header' },
-  snack: { en: '4 PM Wholesome Meal', hi: '4 बजे का पौष्टिक नाश्ता', time: '4:00 PM', headerClass: 'snack-header' },
-  dinner: { en: 'Early Dinner', hi: 'जल्दी रात का खाना', time: '7:00 PM', headerClass: 'dinner-header' }
+  lunch: { en: 'Lunch', hi: 'दोपहर का खाना', time: '12:30 PM', headerClass: 'lunch-header' },
+  snack: { en: '4 PM Meal', hi: '4 बजे का खाना', time: '4:00 PM', headerClass: 'snack-header' },
+  dinner: { en: 'Early Dinner', hi: 'जल्दी डिनर', time: '7:00 PM', headerClass: 'dinner-header' }
 };
 
 const tagLabels = {
-  probiotic:  { en: 'Probiotic', hi: 'प्रोबायोटिक' },
-  prebiotic:  { en: 'Prebiotic', hi: 'प्रीबायोटिक' },
+  probiotic: { en: 'Probiotic', hi: 'प्रोबायोटिक' },
+  prebiotic: { en: 'Prebiotic', hi: 'प्रीबायोटिक' },
   antiinflam: { en: 'Anti-inflam', hi: 'सूजन रोधी' },
-  protein:    { en: 'Protein', hi: 'प्रोटीन' },
-  fiber:      { en: 'Fiber', hi: 'फाइबर' },
-  ghee:       { en: 'Ghee', hi: 'घी' },
-  fermented:  { en: 'Fermented', hi: 'फ़रमेंटेड' },
-  millet:     { en: 'Millet', hi: 'मिलेट' },
-  sprouted:   { en: 'Sprouted', hi: 'अंकुरित' }
+  protein: { en: 'Protein', hi: 'प्रोटीन' },
+  fiber: { en: 'Fiber', hi: 'फाइबर' },
+  ghee: { en: 'Ghee', hi: 'घी' },
+  fermented: { en: 'Fermented', hi: 'फ़रमेंटेड' },
+  millet: { en: 'Millet', hi: 'मिलेट' },
+  sprouted: { en: 'Sprouted', hi: 'अंकुरित' },
+  continental: { en: 'Continental', hi: 'कॉन्टिनेंटल' }
 };
 
 const principles = [
-  { en: 'Warm Water + Turmeric First', hi: 'गर्म पानी + हल्दी सबसे पहले', desc_en: 'Start every day with warm water, turmeric, ginger & black pepper to ignite Agni (digestive fire) and reduce inflammation.', desc_hi: 'हर दिन गर्म पानी, हल्दी, अदरक और काली मिर्च से शुरू करें — अग्नि जगाने और सूजन कम करने के लिए।', expert: 'Dr. Dixa Bhavsar / Luke Coutinho' },
-  { en: 'Ghee in Every Meal', hi: 'हर भोजन में घी', desc_en: 'Ghee builds the right environment for good gut bacteria. Use 3-6 tsp/day. Rich in butyric acid, helps absorb Vitamins D, A, E.', desc_hi: 'घी अच्छे बैक्टीरिया के लिए सही माहौल बनाता है। रोज़ 3-6 चम्मच। विटामिन D, A, E का अवशोषण बढ़ाता है।', expert: 'Rujuta Diwekar' },
-  { en: '30+ Plants Per Week', hi: 'हफ़्ते में 30+ पौधे', desc_en: 'Eat 30 different plant foods weekly from 6 categories: grains, legumes, vegetables, fruits, nuts/seeds, herbs/spices.', desc_hi: '6 श्रेणियों से 30 अलग-अलग पौधे खाएँ: अनाज, दालें, सब्ज़ियाँ, फल, मेवे/बीज, जड़ी-बूटियाँ।', expert: 'Dr. Megan Rossi' },
-  { en: 'Fermented Food Every Meal', hi: 'हर भोजन में फ़रमेंटेड फ़ूड', desc_en: 'Curd, buttermilk, idli, dosa, dhokla, fermented pickle, kanji — rotate daily for diverse probiotic strains.', desc_hi: 'दही, छाछ, इडली, डोसा, ढोकला, अचार, कांजी — हर दिन बदल कर खाएँ।', expert: 'Luke Coutinho / Ryan Fernando' },
-  { en: '4 PM is the Most Important Meal', hi: '4 बजे का खाना सबसे ज़रूरी', desc_en: 'Not just tea & biscuits — eat a wholesome meal: poha, upma, makhana in ghee, sprouts chaat, besan laddoo.', desc_hi: 'सिर्फ़ चाय-बिस्कुट नहीं — पौष्टिक खाना खाएँ: पोहा, उपमा, मखाना, स्प्राउट्स, बेसन लड्डू।', expert: 'Rujuta Diwekar' },
-  { en: 'Eat Local, Ancestral Foods', hi: 'स्थानीय, पारंपरिक भोजन खाएँ', desc_en: 'Your gut microbes are inherited from your mother. They recognize dal-chawal, not quinoa. Trust grandmother\'s food wisdom.', desc_hi: 'आपके गट बैक्टीरिया माँ से मिले हैं। वे दाल-चावल पहचानते हैं, क्विनोआ नहीं। दादी-नानी की बुद्धि पर भरोसा रखें।', expert: 'Rujuta Diwekar' },
-  { en: 'Rotate Grains & Millets', hi: 'अनाज और बाजरा बदलते रहें', desc_en: 'Wheat, rice, bajra, jowar, ragi, foxtail millet, oats — different grains feed different bacteria strains.', desc_hi: 'गेहूँ, चावल, बाजरा, ज्वार, रागी, कंगनी, ओट्स — अलग-अलग अनाज अलग-अलग बैक्टीरिया को खिलाते हैं।', expert: 'Munmun Ganeriwal' },
-  { en: 'Dinner Before 7 PM', hi: 'रात का खाना 7 बजे से पहले', desc_en: 'Light dinner aligned with the sun. Digestive enzymes, bile, and gut transit are optimized during daylight hours.', desc_hi: 'सूरज के साथ हल्का खाना। पाचन एंज़ाइम, पित्त, और गट ट्रांज़िट दिन में बेहतर काम करते हैं।', expert: 'Dr. Dixa Bhavsar' }
+  { en: 'Warm Water + Turmeric First', hi: 'गर्म पानी + हल्दी सबसे पहले', desc_en: 'Ignite Agni before eating. Warm water + turmeric + black pepper + ghee on empty stomach.', desc_hi: 'खाने से पहले अग्नि जगाएँ। गर्म पानी + हल्दी + काली मिर्च + घी खाली पेट।', expert: 'Dr. Dixa Bhavsar / Luke Coutinho' },
+  { en: 'Ghee in Every Meal', hi: 'हर भोजन में घी', desc_en: 'Ghee = butyric acid = feeds gut lining. 3-6 tsp/day. Helps absorb Vitamins D, A, E.', desc_hi: 'घी = ब्यूटिरिक एसिड = गट लाइनिंग पोषण। रोज़ 3-6 चम्मच।', expert: 'Rujuta Diwekar' },
+  { en: '30+ Plants Per Week', hi: 'हफ़्ते में 30+ पौधे', desc_en: 'Grains + legumes + vegetables + fruits + nuts/seeds + herbs/spices. Each unique plant = 1 point.', desc_hi: 'अनाज + दालें + सब्ज़ियाँ + फल + मेवे + मसाले। हर अलग पौधा = 1 अंक।', expert: 'Dr. Megan Rossi' },
+  { en: 'High Protein for Training', hi: 'ट्रेनिंग के लिए हाई प्रोटीन', desc_en: 'Target 100-120g/day. Paneer, tofu, Greek yogurt, sprouts, lentils, tempeh, nuts, seeds in every meal.', desc_hi: 'लक्ष्य 100-120g/दिन। पनीर, टोफू, ग्रीक योगर्ट, स्प्राउट्स, दालें, मेवे हर भोजन में।', expert: 'Ryan Fernando' },
+  { en: 'Fermented Food Every Meal', hi: 'हर भोजन में फ़रमेंटेड फ़ूड', desc_en: 'Curd, buttermilk, sourdough, sauerkraut, kimchi, fermented pickle, idli — rotate daily.', desc_hi: 'दही, छाछ, सावरडो, सॉरक्राउट, किमची, अचार, इडली — रोज़ बदलें।', expert: 'Luke Coutinho' },
+  { en: 'No Refined Sugar or Sweets', hi: 'कोई रिफाइंड शुगर या मिठाई नहीं', desc_en: 'Sugar feeds bad bacteria & causes gut inflammation. Zero desserts, no sweetened drinks.', desc_hi: 'चीनी बुरे बैक्टीरिया को खिलाती है और गट में सूजन करती है।', expert: 'Luke Coutinho' },
+  { en: 'Dinner Before 7 PM', hi: 'डिनर 7 बजे से पहले', desc_en: 'Light dinner when digestive fire still active. 2-3 hrs gap before sleep for gut repair.', desc_hi: 'हल्का डिनर जब अग्नि सक्रिय हो। सोने से 2-3 घंटे पहले खाएँ।', expert: 'Dr. Dixa Bhavsar' },
+  { en: 'Soak Everything', hi: 'सब कुछ भिगोएँ', desc_en: 'Soak dals, grains, nuts overnight. Removes phytic acid, reduces gas, increases nutrient absorption.', desc_hi: 'दालें, अनाज, मेवे रात भर भिगोएँ। फाइटिक एसिड निकले, गैस कम, पोषण ज़्यादा।', expert: 'Luke Coutinho' }
 ];
 
-// ===================== FULL WEEKLY MENU =====================
+// p = protein grams for that item
 const menu = [
   // ===== MONDAY =====
   {
     dawn: [
-      { emoji: '💧', en: 'Warm Turmeric Water', hi: 'गर्म हल्दी पानी', desc_en: 'Warm water + turmeric + ginger + black pepper + 1 tsp ghee', desc_hi: 'गर्म पानी + हल्दी + अदरक + काली मिर्च + 1 चम्मच घी', tags: ['antiinflam', 'ghee'] },
-      { emoji: '🍌', en: 'Banana', hi: 'केला', desc_en: 'Eat within 15 min of waking — prebiotic fiber, regulates blood sugar', desc_hi: 'उठने के 15 मिनट में खाएँ — प्रीबायोटिक फाइबर, शुगर नियंत्रित करे', tags: ['prebiotic', 'fiber'] },
-      { emoji: '🥜', en: 'Soaked Almonds + Raisins', hi: 'भीगे बादाम + किशमिश', desc_en: '5 almonds + 5 raisins soaked overnight', desc_hi: 'रात भर भिगोए 5 बादाम + 5 किशमिश', tags: ['prebiotic'] }
+      { emoji: '💧', en: 'Warm Turmeric Water', hi: 'गर्म हल्दी पानी', desc_en: 'Warm water + turmeric + ginger + black pepper + 1 tsp ghee', desc_hi: 'गर्म पानी + हल्दी + अदरक + काली मिर्च + 1 चम्मच घी', tags: ['antiinflam', 'ghee'], p: 0 },
+      { emoji: '🥜', en: 'Soaked Almonds + Walnuts', hi: 'भीगे बादाम + अखरोट', desc_en: '8 almonds + 4 walnut halves — soaked overnight', desc_hi: '8 बादाम + 4 अखरोट — रात भर भिगोए', tags: ['protein', 'prebiotic'], p: 7 }
     ],
     breakfast: [
-      { emoji: '🫓', en: 'Moong Dal Chilla', hi: 'मूँग दाल चीला', desc_en: 'Fermented lentil crepes with coriander & green chili', desc_hi: 'धनिया और हरी मिर्च के साथ फ़रमेंटेड दाल का चीला', tags: ['fermented', 'protein', 'fiber'] },
-      { emoji: '🥒', en: 'Coconut Chutney', hi: 'नारियल चटनी', desc_en: 'Fresh coconut with curry leaves & mustard seeds', desc_hi: 'करी पत्ता और राई के साथ ताज़ा नारियल चटनी', tags: ['antiinflam'] },
-      { emoji: '🥛', en: 'Masala Chaas', hi: 'मसाला छाछ', desc_en: 'Buttermilk with jeera, ginger & hing', desc_hi: 'जीरा, अदरक और हींग वाली छाछ', tags: ['probiotic', 'antiinflam'] }
+      { emoji: '🥣', en: 'Overnight Oats', hi: 'ओवरनाइट ओट्स', desc_en: 'Oats soaked in Greek yogurt with chia seeds, flax & mixed berries', desc_hi: 'ग्रीक योगर्ट में भिगोए ओट्स — चिया, अलसी और बेरी', tags: ['continental', 'prebiotic', 'fiber', 'fermented'], p: 22 },
+      { emoji: '🥑', en: 'Avocado on Sourdough', hi: 'सावरडो पर एवोकाडो', desc_en: 'Smashed avocado, chili flakes, pumpkin seeds on sourdough toast', desc_hi: 'एवोकाडो, मिर्च, कद्दू के बीज सावरडो टोस्ट पर', tags: ['continental', 'fermented', 'fiber'], p: 8 },
+      { emoji: '☕', en: 'Black Coffee', hi: 'ब्लैक कॉफ़ी', desc_en: 'No sugar, no milk — or with a splash of oat milk', desc_hi: 'बिना चीनी, बिना दूध — या थोड़ा ओट मिल्क', tags: ['continental'], p: 0 }
     ],
     lunch: [
-      { emoji: '🍛', en: 'Toor Dal Tadka', hi: 'तूर दाल तड़का', desc_en: 'Soaked toor dal with hing, jeera, turmeric & ghee tadka', desc_hi: 'भिगोई तूर दाल — हींग, जीरा, हल्दी और घी का तड़का', tags: ['protein', 'fiber', 'ghee', 'antiinflam'] },
-      { emoji: '🍚', en: 'Jeera Rice', hi: 'जीरा चावल', desc_en: 'Basmati rice with cumin & ghee', desc_hi: 'जीरा और घी के बासमती चावल', tags: ['ghee'] },
-      { emoji: '🥗', en: 'Bhindi Sabzi', hi: 'भिंडी सब्ज़ी', desc_en: 'Okra with onion, tomato & coriander — rich in soluble fiber', desc_hi: 'प्याज़, टमाटर, धनिया — घुलनशील फाइबर से भरपूर', tags: ['prebiotic', 'fiber'] },
-      { emoji: '🫓', en: 'Bajra Roti', hi: 'बाजरा रोटी', desc_en: 'Pearl millet flatbread with ghee', desc_hi: 'घी लगी बाजरा रोटी', tags: ['millet', 'ghee', 'fiber'] },
-      { emoji: '🥒', en: 'Kachumber + Fermented Pickle', hi: 'कचूम्बर + खट्टा अचार', desc_en: 'Onion, tomato, cucumber salad + homemade fermented pickle', desc_hi: 'प्याज़, टमाटर, खीरा + घर का खट्टा अचार', tags: ['probiotic', 'fermented'] },
-      { emoji: '🍶', en: 'Homemade Dahi', hi: 'घर का दही', desc_en: 'Set curd — 250+ Lactobacillus strains when fermented 24 hrs', desc_hi: 'जमा दही — 24 घंटे फ़रमेंट होने पर 250+ लैक्टोबैसिलस', tags: ['probiotic', 'protein'] }
+      { emoji: '🥗', en: 'Mediterranean Grain Bowl', hi: 'मेडिटेरेनियन ग्रेन बाउल', desc_en: 'Quinoa + roasted zucchini, bell pepper, cherry tomatoes, olives, feta', desc_hi: 'क्विनोआ + भुनी ज़ुकीनी, शिमला मिर्च, टमाटर, जैतून, फ़ेटा', tags: ['continental', 'protein', 'fiber'], p: 18 },
+      { emoji: '🧆', en: 'Falafel (4 pcs)', hi: 'फ़लाफ़ेल (4 पीस)', desc_en: 'Baked chickpea patties with tahini drizzle', desc_hi: 'बेक्ड चने की टिक्की — ताहिनी के साथ', tags: ['continental', 'protein', 'fiber'], p: 14 },
+      { emoji: '🥒', en: 'Sauerkraut Side', hi: 'सॉरक्राउट', desc_en: 'Raw fermented cabbage — live Lactobacillus cultures', desc_hi: 'कच्ची फ़रमेंटेड पत्तागोभी — लाइव लैक्टोबैसिलस', tags: ['fermented', 'probiotic'], p: 1 },
+      { emoji: '🫒', en: 'Hummus + Veggie Sticks', hi: 'हम्मस + सब्ज़ी स्टिक्स', desc_en: 'Chickpea hummus with carrot, cucumber, celery sticks', desc_hi: 'चने का हम्मस — गाजर, खीरा, सेलरी', tags: ['continental', 'protein', 'prebiotic'], p: 8 }
     ],
     snack: [
-      { emoji: '☕', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'Ginger, cardamom, cinnamon tea', desc_hi: 'अदरक, इलायची, दालचीनी वाली चाय', tags: ['antiinflam'] },
-      { emoji: '🌰', en: 'Makhana in Ghee', hi: 'घी में भुने मखाने', desc_en: 'Roasted lotus seeds in ghee — highest resistant starch among nuts', desc_hi: 'घी में भुने मखाने — सबसे ज़्यादा रेज़िस्टेंट स्टार्च', tags: ['prebiotic', 'ghee', 'protein'] },
-      { emoji: '🍎', en: 'Seasonal Fruit', hi: 'मौसमी फल', desc_en: 'Apple / Guava — eat whole with skin for fiber', desc_hi: 'सेब / अमरूद — छिलके सहित खाएँ', tags: ['fiber', 'prebiotic'] }
+      { emoji: '🫖', en: 'Green Tea', hi: 'ग्रीन टी', desc_en: 'With lemon — antioxidant, anti-inflammatory', desc_hi: 'नींबू के साथ — एंटीऑक्सिडेंट, सूजन रोधी', tags: ['antiinflam'], p: 0 },
+      { emoji: '🌱', en: 'Sprouted Moong Chaat', hi: 'अंकुरित मूँग चाट', desc_en: 'Sprouted green gram with onion, tomato, lemon & chaat masala', desc_hi: 'प्याज़, टमाटर, नींबू और चाट मसाला', tags: ['sprouted', 'protein', 'prebiotic'], p: 12 },
+      { emoji: '🧀', en: 'Paneer Cubes', hi: 'पनीर के टुकड़े', desc_en: '100g raw paneer with black pepper & rock salt', desc_hi: '100g कच्चा पनीर — काली मिर्च और सेंधा नमक', tags: ['protein'], p: 18 }
     ],
     dinner: [
-      { emoji: '🍛', en: 'Lauki (Bottle Gourd) Sabzi', hi: 'लौकी सब्ज़ी', desc_en: 'Light bottle gourd with minimal oil, jeera & hing — easy to digest', desc_hi: 'कम तेल, जीरा और हींग — हल्की, पचने में आसान', tags: ['fiber', 'antiinflam'] },
-      { emoji: '🫓', en: 'Phulka Roti', hi: 'फुल्का रोटी', desc_en: 'Puffed whole wheat roti with ghee', desc_hi: 'घी लगी फुल्का रोटी', tags: ['ghee'] },
-      { emoji: '🥒', en: 'Cucumber Raita', hi: 'खीरा रायता', desc_en: 'Cooling raita with roasted jeera', desc_hi: 'भुने जीरे के साथ ठंडा रायता', tags: ['probiotic'] }
+      { emoji: '🍝', en: 'Whole Wheat Aglio e Olio', hi: 'होल व्हीट आल्यो ए ओल्यो', desc_en: 'Whole wheat spaghetti with garlic, chili flakes, olive oil & broccoli', desc_hi: 'लहसुन, मिर्च, ऑलिव ऑयल और ब्रोकली वाला होल व्हीट पास्ता', tags: ['continental', 'fiber', 'antiinflam'], p: 12 },
+      { emoji: '🥗', en: 'Caprese Salad', hi: 'कैप्रेसे सलाद', desc_en: 'Fresh mozzarella, tomato, basil, olive oil, black pepper', desc_hi: 'मोज़रेला, टमाटर, तुलसी, ऑलिव ऑयल', tags: ['continental', 'protein'], p: 14 },
+      { emoji: '🥣', en: 'Roasted Tomato Soup', hi: 'भुने टमाटर का सूप', desc_en: 'Fire-roasted tomato & basil — no cream, no sugar', desc_hi: 'भुने टमाटर और तुलसी — बिना क्रीम, बिना चीनी', tags: ['continental', 'antiinflam'], p: 3 }
     ],
-    tip: { en: 'Luke Coutinho: The Indian thali is one of the most gut-friendly meal structures in the world — nothing dominates the plate.', hi: 'ल्यूक कॉटिन्हो: भारतीय थाली दुनिया की सबसे गट-फ्रेंडली मील है — कोई एक चीज़ हावी नहीं होती।' }
+    tip: { en: 'Luke Coutinho: Your gut heals fastest with simple, warm food. Sourdough bread is pre-digested by bacteria — much easier than regular bread.', hi: 'ल्यूक कॉटिन्हो: सादा, गर्म खाना गट को सबसे तेज़ ठीक करता है। सावरडो ब्रेड बैक्टीरिया से पहले से पचा होता है।' },
+    dailyProtein: 137
   },
 
   // ===== TUESDAY =====
   {
     dawn: [
-      { emoji: '💧', en: 'Jeera-Saunf-Ajwain Water', hi: 'जीरा-सौंफ़-अजवाइन पानी', desc_en: 'Gut healing concoction — boil 1 tsp each, strain & sip warm', desc_hi: 'गट हीलिंग काढ़ा — 1-1 चम्मच उबालें, छानें, गर्म पिएँ', tags: ['antiinflam'] },
-      { emoji: '🥭', en: 'Papaya', hi: 'पपीता', desc_en: 'Rich in papain enzyme — aids digestion, prebiotic fiber', desc_hi: 'पपेन एंज़ाइम से भरपूर — पाचन में मदद, प्रीबायोटिक', tags: ['prebiotic', 'fiber'] },
-      { emoji: '🥜', en: 'Soaked Walnuts', hi: 'भीगे अखरोट', desc_en: '3-4 soaked overnight — omega-3 for gut lining', desc_hi: '3-4 रात भर भिगोए — ओमेगा-3 गट लाइनिंग के लिए', tags: ['prebiotic'] }
+      { emoji: '💧', en: 'Jeera-Saunf-Ajwain Water', hi: 'जीरा-सौंफ़-अजवाइन पानी', desc_en: 'Boil 1 tsp each, strain & sip warm — gut healing', desc_hi: '1-1 चम्मच उबालें, छानें — गट हीलिंग', tags: ['antiinflam'], p: 0 },
+      { emoji: '🥜', en: 'Soaked Almonds + Pumpkin Seeds', hi: 'भीगे बादाम + कद्दू के बीज', desc_en: '8 almonds + 1 tbsp pumpkin seeds', desc_hi: '8 बादाम + 1 चम्मच कद्दू के बीज', tags: ['protein'], p: 9 }
     ],
     breakfast: [
-      { emoji: '🫓', en: 'Idli', hi: 'इडली', desc_en: 'Steamed fermented rice-urad batter — natural probiotic', desc_hi: 'फ़रमेंटेड चावल-उड़द — प्राकृतिक प्रोबायोटिक', tags: ['fermented', 'probiotic', 'protein'] },
-      { emoji: '🥘', en: 'Sambhar', hi: 'सांभर', desc_en: 'Toor dal with drumstick, carrot, beans & tamarind', desc_hi: 'सहजन, गाजर, बीन्स और इमली वाली तूर दाल', tags: ['protein', 'fiber', 'antiinflam'] },
-      { emoji: '🥥', en: 'Coconut Chutney', hi: 'नारियल चटनी', desc_en: 'With curry leaves & mustard tempering', desc_hi: 'करी पत्ता और राई के तड़के वाली', tags: ['antiinflam'] }
+      { emoji: '🫓', en: 'Moong Dal Chilla', hi: 'मूँग दाल चीला', desc_en: 'Fermented lentil crepes stuffed with paneer & spinach', desc_hi: 'पनीर और पालक भरे फ़रमेंटेड दाल चीले', tags: ['fermented', 'protein', 'fiber'], p: 28 },
+      { emoji: '🌶️', en: 'Green Chutney', hi: 'हरी चटनी', desc_en: 'Coriander, mint, green chili, lemon', desc_hi: 'धनिया, पुदीना, हरी मिर्च, नींबू', tags: ['antiinflam'], p: 0 },
+      { emoji: '🥛', en: 'Masala Chaas', hi: 'मसाला छाछ', desc_en: 'Buttermilk with jeera, ginger & hing', desc_hi: 'जीरा, अदरक और हींग वाली छाछ', tags: ['probiotic', 'antiinflam'], p: 3 }
     ],
     lunch: [
-      { emoji: '🍛', en: 'Rajma', hi: 'राजमा', desc_en: 'Soaked kidney beans in tomato-onion gravy with hing & jeera', desc_hi: 'भिगोए राजमा — टमाटर-प्याज़ ग्रेवी, हींग और जीरा', tags: ['protein', 'fiber', 'prebiotic'] },
-      { emoji: '🍚', en: 'Brown Rice', hi: 'ब्राउन राइस', desc_en: 'Unpolished rice — more fiber, more B vitamins', desc_hi: 'बिना पॉलिश चावल — ज़्यादा फाइबर, ज़्यादा विटामिन B', tags: ['fiber'] },
-      { emoji: '🥗', en: 'Palak Sabzi', hi: 'पालक सब्ज़ी', desc_en: 'Spinach with garlic, turmeric & a dollop of ghee', desc_hi: 'लहसुन, हल्दी और एक चम्मच घी के साथ पालक', tags: ['antiinflam', 'ghee', 'fiber'] },
-      { emoji: '🫓', en: 'Jowar Roti', hi: 'ज्वार रोटी', desc_en: 'Sorghum flatbread — high fiber, gluten-free millet', desc_hi: 'ज्वार की रोटी — उच्च फाइबर, ग्लूटेन-फ्री', tags: ['millet', 'fiber'] },
-      { emoji: '🍶', en: 'Boondi Raita', hi: 'बूँदी रायता', desc_en: 'Curd with boondi, roasted jeera & pudina', desc_hi: 'दही में बूँदी, भुना जीरा और पुदीना', tags: ['probiotic'] },
-      { emoji: '🥒', en: 'Kachumber Salad', hi: 'कचूम्बर सलाद', desc_en: 'Onion, tomato, cucumber, lemon, green chili', desc_hi: 'प्याज़, टमाटर, खीरा, नींबू, हरी मिर्च', tags: [] }
+      { emoji: '🥗', en: 'Grilled Paneer Salad', hi: 'ग्रिल्ड पनीर सलाद', desc_en: '150g grilled paneer on mixed greens, bell pepper, olives, balsamic', desc_hi: '150g ग्रिल्ड पनीर — मिक्स सलाद, शिमला मिर्च, जैतून, बॉल्सैमिक', tags: ['continental', 'protein'], p: 28 },
+      { emoji: '🥣', en: 'Minestrone Soup', hi: 'मिनेस्ट्रोन सूप', desc_en: 'Italian vegetable soup with cannellini beans & whole wheat pasta', desc_hi: 'इटैलियन सब्ज़ी सूप — बीन्स और होल व्हीट पास्ता', tags: ['continental', 'fiber', 'protein'], p: 10 },
+      { emoji: '🥖', en: 'Sourdough Bread', hi: 'सावरडो ब्रेड', desc_en: 'Naturally fermented — easier to digest, lower glycemic', desc_hi: 'प्राकृतिक फ़रमेंटेड — पचने में आसान', tags: ['continental', 'fermented'], p: 4 },
+      { emoji: '🥒', en: 'Kimchi Side', hi: 'किमची', desc_en: 'Korean fermented vegetables — Lactobacillus powerhouse', desc_hi: 'कोरियन फ़रमेंटेड सब्ज़ी — लैक्टोबैसिलस पावरहाउस', tags: ['fermented', 'probiotic'], p: 1 }
     ],
     snack: [
-      { emoji: '🫖', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'With ginger & tulsi', desc_hi: 'अदरक और तुलसी वाली', tags: ['antiinflam'] },
-      { emoji: '🥣', en: 'Poha', hi: 'पोहा', desc_en: 'Flattened rice with peanuts, curry leaves, turmeric & lemon', desc_hi: 'मूँगफली, करी पत्ता, हल्दी और नींबू वाला पोहा', tags: ['prebiotic', 'antiinflam'] },
-      { emoji: '🥥', en: 'Coconut + Jaggery', hi: 'नारियल + गुड़', desc_en: 'Small piece — anti-bacterial, soothes digestion', desc_hi: 'छोटा टुकड़ा — जीवाणुरोधी, पाचन शांत करे', tags: ['prebiotic'] }
+      { emoji: '☕', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'Ginger, cardamom, cinnamon — no sugar', desc_hi: 'अदरक, इलायची, दालचीनी — बिना चीनी', tags: ['antiinflam'], p: 0 },
+      { emoji: '🌰', en: 'Makhana in Ghee', hi: 'घी में भुने मखाने', desc_en: 'Roasted lotus seeds — highest resistant starch among nuts', desc_hi: 'घी में भुने मखाने — सबसे ज़्यादा रेज़िस्टेंट स्टार्च', tags: ['prebiotic', 'ghee', 'protein'], p: 9 },
+      { emoji: '🧀', en: 'Cottage Cheese + Seeds', hi: 'पनीर + बीज', desc_en: '100g paneer with flax seeds & black pepper', desc_hi: '100g पनीर — अलसी और काली मिर्च', tags: ['protein'], p: 18 }
     ],
     dinner: [
-      { emoji: '🍛', en: 'Khichdi', hi: 'खिचड़ी', desc_en: 'Moong dal + rice khichdi with ghee, turmeric, hing — the ultimate gut healer', desc_hi: 'मूँग दाल + चावल खिचड़ी — घी, हल्दी, हींग — गट हीलिंग', tags: ['protein', 'ghee', 'antiinflam'] },
-      { emoji: '🥒', en: 'Tadka Chaas', hi: 'तड़का छाछ', desc_en: 'Spiced buttermilk with jeera, ginger & curry leaves', desc_hi: 'जीरा, अदरक और करी पत्ता वाली तड़का छाछ', tags: ['probiotic', 'antiinflam'] },
-      { emoji: '🥬', en: 'Steamed Lauki', hi: 'उबली लौकी', desc_en: 'Light bottle gourd side', desc_hi: 'हल्की उबली लौकी', tags: ['fiber'] }
+      { emoji: '🍛', en: 'Tofu Stir Fry', hi: 'टोफू स्टर फ्राई', desc_en: '200g firm tofu with broccoli, mushroom, zucchini in sesame-soy', desc_hi: '200g टोफू — ब्रोकली, मशरूम, ज़ुकीनी, तिल-सोया', tags: ['continental', 'protein', 'fiber'], p: 24 },
+      { emoji: '🍚', en: 'Brown Rice', hi: 'ब्राउन राइस', desc_en: 'Small portion — complex carbs for recovery', desc_hi: 'छोटी मात्रा — रिकवरी के लिए', tags: ['fiber'], p: 3 },
+      { emoji: '🥒', en: 'Cucumber-Dill Yogurt', hi: 'खीरा-डिल योगर्ट', desc_en: 'Tzatziki-style — probiotic side', desc_hi: 'ज़ाज़ीकी स्टाइल — प्रोबायोटिक', tags: ['probiotic', 'continental'], p: 4 }
     ],
-    tip: { en: 'Dr. Siddhant Bhargava: Khichdi is the perfect balance of carbs & protein — it heals and soothes the intestine wall.', hi: 'डॉ. सिद्धांत भार्गव: खिचड़ी कार्ब्स और प्रोटीन का बेहतरीन संतुलन है — यह आंतों की दीवार को ठीक करती है।' }
+    tip: { en: 'Ryan Fernando: Indian guts have Prevotella bacteria that thrive on plant fibers. Pair continental meals with fermented sides for best results.', hi: 'रयान फ़र्नांडो: भारतीय गट में प्रीवोटेला बैक्टीरिया हैं जो प्लांट फाइबर पर पनपते हैं। कॉन्टिनेंटल के साथ फ़रमेंटेड साइड रखें।' },
+    dailyProtein: 141
   },
 
   // ===== WEDNESDAY =====
   {
     dawn: [
-      { emoji: '💧', en: 'Warm Water + Amla Juice', hi: 'गर्म पानी + आँवला रस', desc_en: '1 tbsp amla juice in warm water — Luke\'s "superpower food"', desc_hi: '1 चम्मच आँवला रस गर्म पानी में — ल्यूक का "सुपरपावर फ़ूड"', tags: ['antiinflam'] },
-      { emoji: '🍎', en: 'Apple', hi: 'सेब', desc_en: 'Eat with skin — pectin fiber feeds Bifidobacteria', desc_hi: 'छिलके सहित खाएँ — पेक्टिन फाइबर बिफ़िडोबैक्टीरिया को खिलाता है', tags: ['prebiotic', 'fiber'] },
-      { emoji: '🥜', en: 'Soaked Almonds', hi: 'भीगे बादाम', desc_en: '5 soaked overnight — phytic acid removed by soaking', desc_hi: '5 रात भर भिगोए — भिगोने से फाइटिक एसिड निकल जाता है', tags: ['protein'] }
+      { emoji: '💧', en: 'Warm Water + Amla Juice', hi: 'गर्म पानी + आँवला रस', desc_en: '1 tbsp amla juice in warm water — anti-inflammatory superpower', desc_hi: '1 चम्मच आँवला रस गर्म पानी में — सूजन रोधी', tags: ['antiinflam'], p: 0 },
+      { emoji: '🥜', en: 'Soaked Walnuts + Flax', hi: 'भीगे अखरोट + अलसी', desc_en: '4 walnut halves + 1 tbsp ground flax', desc_hi: '4 अखरोट + 1 चम्मच पिसी अलसी', tags: ['protein', 'fiber'], p: 6 }
     ],
     breakfast: [
-      { emoji: '🫓', en: 'Ragi Dosa', hi: 'रागी डोसा', desc_en: 'Fermented finger millet dosa — calcium + iron + probiotic', desc_hi: 'फ़रमेंटेड रागी डोसा — कैल्शियम + आयरन + प्रोबायोटिक', tags: ['millet', 'fermented', 'probiotic'] },
-      { emoji: '🥔', en: 'Aloo Masala', hi: 'आलू मसाला', desc_en: 'Potato filling with mustard seeds, turmeric & curry leaves', desc_hi: 'राई, हल्दी और करी पत्ता वाला आलू', tags: ['antiinflam'] },
-      { emoji: '🥥', en: 'Peanut Chutney', hi: 'मूँगफली चटनी', desc_en: 'Roasted peanut & garlic chutney', desc_hi: 'भुनी मूँगफली और लहसुन की चटनी', tags: ['protein'] }
+      { emoji: '🫓', en: 'Idli (4 pcs)', hi: 'इडली (4 पीस)', desc_en: 'Steamed fermented rice-urad batter — natural probiotic', desc_hi: 'फ़रमेंटेड चावल-उड़द — प्राकृतिक प्रोबायोटिक', tags: ['fermented', 'probiotic', 'protein'], p: 10 },
+      { emoji: '🥘', en: 'Sambhar', hi: 'सांभर', desc_en: 'Toor dal with drumstick, beans, carrot & tamarind', desc_hi: 'सहजन, बीन्स, गाजर, इमली — तूर दाल', tags: ['protein', 'fiber', 'antiinflam'], p: 8 },
+      { emoji: '🥥', en: 'Coconut Chutney', hi: 'नारियल चटनी', desc_en: 'Fresh coconut with curry leaves & mustard tempering', desc_hi: 'करी पत्ता और राई के तड़के वाली', tags: ['antiinflam'], p: 2 }
     ],
     lunch: [
-      { emoji: '🍛', en: 'Chana Dal', hi: 'चना दाल', desc_en: 'Split chickpea lentils with lauki, hing & ghee tadka', desc_hi: 'लौकी, हींग और घी तड़का वाली चना दाल', tags: ['protein', 'fiber', 'ghee'] },
-      { emoji: '🍚', en: 'Foxtail Millet Pulao', hi: 'कंगनी पुलाव', desc_en: 'Vegetables with foxtail millet — high fiber, low glycemic', desc_hi: 'सब्ज़ियों के साथ कंगनी — उच्च फाइबर, लो ग्लाइसेमिक', tags: ['millet', 'fiber'] },
-      { emoji: '🥗', en: 'Tinda Sabzi', hi: 'टिंडे की सब्ज़ी', desc_en: 'Indian round gourd with onion & tomato', desc_hi: 'प्याज़ और टमाटर के साथ टिंडा', tags: ['fiber'] },
-      { emoji: '🫓', en: 'Wheat Roti', hi: 'गेहूँ रोटी', desc_en: 'Whole wheat phulka with ghee', desc_hi: 'घी लगी गेहूँ फुल्का', tags: ['ghee'] },
-      { emoji: '🍶', en: 'Dahi', hi: 'दही', desc_en: 'Fresh homemade curd', desc_hi: 'ताज़ा घर का दही', tags: ['probiotic'] },
-      { emoji: '🥒', en: 'Mooli Salad', hi: 'मूली सलाद', desc_en: 'Grated radish with lemon & green chili', desc_hi: 'नींबू और हरी मिर्च के साथ कसी मूली', tags: ['prebiotic', 'fiber'] }
+      { emoji: '🍝', en: 'Pesto Pasta with Tofu', hi: 'पेस्टो पास्ता + टोफू', desc_en: 'Whole wheat penne, basil pesto, 150g grilled tofu, sundried tomatoes, pine nuts', desc_hi: 'होल व्हीट पेने, बेसिल पेस्टो, 150g ग्रिल्ड टोफू, सनड्राइड टमाटर', tags: ['continental', 'protein', 'fiber'], p: 26 },
+      { emoji: '🥗', en: 'Arugula Parmesan Salad', hi: 'अरुगुला परमेसन सलाद', desc_en: 'Rocket leaves, shaved parmesan, lemon-olive oil dressing', desc_hi: 'रॉकेट, परमेसन, नींबू-ऑलिव ऑयल ड्रेसिंग', tags: ['continental', 'protein'], p: 6 },
+      { emoji: '🥒', en: 'Fermented Pickle', hi: 'खट्टा अचार', desc_en: 'Homemade fermented pickle — small portion', desc_hi: 'घर का खट्टा अचार — थोड़ा', tags: ['fermented', 'probiotic'], p: 0 }
     ],
     snack: [
-      { emoji: '🫖', en: 'Ginger-Lemongrass Tea', hi: 'अदरक-लेमनग्रास चाय', desc_en: 'Herbal anti-inflammatory tea', desc_hi: 'हर्बल सूजन रोधी चाय', tags: ['antiinflam'] },
-      { emoji: '🌱', en: 'Sprouted Moong Chaat', hi: 'अंकुरित मूँग चाट', desc_en: 'Sprouted green gram with onion, tomato, lemon & chaat masala', desc_hi: 'प्याज़, टमाटर, नींबू और चाट मसाला वाले अंकुरित मूँग', tags: ['sprouted', 'protein', 'prebiotic'] },
-      { emoji: '🍋', en: 'Amla-Ginger Shot', hi: 'आँवला-अदरक शॉट', desc_en: 'Munmun Ganeriwal\'s immunity booster', desc_hi: 'मुनमुन गनेरीवाल का इम्यूनिटी बूस्टर', tags: ['antiinflam'] }
+      { emoji: '☕', en: 'Black Coffee', hi: 'ब्लैक कॉफ़ी', desc_en: 'Post-lunch pick-me-up — no sugar', desc_hi: 'दोपहर बाद — बिना चीनी', tags: ['continental'], p: 0 },
+      { emoji: '🥙', en: 'Paneer Tikka Wrap', hi: 'पनीर टिक्का रैप', desc_en: '100g grilled paneer tikka in whole wheat wrap with mint chutney', desc_hi: 'होल व्हीट रैप में ग्रिल्ड पनीर टिक्का — पुदीना चटनी', tags: ['protein'], p: 22 },
+      { emoji: '🍎', en: 'Apple', hi: 'सेब', desc_en: 'With skin — pectin feeds Bifidobacteria', desc_hi: 'छिलके सहित — पेक्टिन बिफ़िडोबैक्टीरिया को खिलाता है', tags: ['prebiotic', 'fiber'], p: 0 }
     ],
     dinner: [
-      { emoji: '🍛', en: 'Palak Paneer', hi: 'पालक पनीर', desc_en: 'Spinach & cottage cheese with minimal cream, turmeric & ghee', desc_hi: 'कम क्रीम, हल्दी और घी वाला पालक पनीर', tags: ['protein', 'ghee', 'antiinflam'] },
-      { emoji: '🫓', en: 'Missi Roti', hi: 'मिस्सी रोटी', desc_en: 'Besan + wheat flour roti with ajwain — extra protein + digestive', desc_hi: 'बेसन + गेहूँ + अजवाइन — प्रोटीन + पाचक', tags: ['protein', 'fiber'] },
-      { emoji: '🥒', en: 'Pudina Raita', hi: 'पुदीना रायता', desc_en: 'Mint yogurt — cooling probiotic', desc_hi: 'पुदीना दही — ठंडा प्रोबायोटिक', tags: ['probiotic'] }
+      { emoji: '🥣', en: 'Roasted Pumpkin Soup', hi: 'भुने कद्दू का सूप', desc_en: 'Roasted butternut squash, ginger, coconut milk — no cream', desc_hi: 'भुना कद्दू, अदरक, नारियल दूध — बिना क्रीम', tags: ['continental', 'fiber', 'antiinflam'], p: 4 },
+      { emoji: '🍛', en: 'Mushroom-Spinach Risotto', hi: 'मशरूम-पालक रिज़ोटो', desc_en: 'Arborio rice with mushrooms, spinach, parmesan & truffle oil', desc_hi: 'मशरूम, पालक, परमेसन और ट्रफ़ल ऑयल वाला रिज़ोटो', tags: ['continental', 'protein', 'fiber'], p: 14 },
+      { emoji: '🥒', en: 'Side Salad', hi: 'साइड सलाद', desc_en: 'Mixed greens, cherry tomatoes, balsamic', desc_hi: 'मिक्स सलाद, चेरी टमाटर, बॉल्सैमिक', tags: ['continental'], p: 2 }
     ],
-    tip: { en: 'Rujuta Diwekar: We inherit gut microbes from our mothers — they recognize dal-chawal, not quinoa. Eat ancestral foods.', hi: 'रुजुता दिवेकर: गट बैक्टीरिया माँ से मिलते हैं — वे दाल-चावल पहचानते हैं, क्विनोआ नहीं।' }
+    tip: { en: 'Munmun Ganeriwal: Food diversity is essential — same foods repeatedly compromise your microbiome. Mix Indian and continental through the week.', hi: 'मुनमुन गनेरीवाल: खाने में विविधता ज़रूरी — रोज़ वही खाने से माइक्रोबायोम कमज़ोर होता है।' },
+    dailyProtein: 100
   },
 
   // ===== THURSDAY =====
   {
     dawn: [
-      { emoji: '💧', en: 'Methi-Jeera Water', hi: 'मेथी-जीरा पानी', desc_en: 'Soaked fenugreek + cumin water — aids digestion & blood sugar', desc_hi: 'भिगोई मेथी + जीरा पानी — पाचन और शुगर में मदद', tags: ['antiinflam', 'prebiotic'] },
-      { emoji: '🍈', en: 'Guava', hi: 'अमरूद', desc_en: '9g fiber per fruit! Eat with seeds for gut motility', desc_hi: 'एक फल में 9g फाइबर! बीज सहित खाएँ', tags: ['fiber', 'prebiotic'] },
-      { emoji: '🥜', en: 'Soaked Raisins + Almonds', hi: 'भीगी किशमिश + बादाम', desc_en: 'Iron boost + reduced antinutrients', desc_hi: 'आयरन + एंटीन्यूट्रिएंट्स कम', tags: ['prebiotic'] }
+      { emoji: '💧', en: 'Methi-Saunf Water', hi: 'मेथी-सौंफ़ पानी', desc_en: 'Soaked fenugreek + fennel water — digestion + blood sugar', desc_hi: 'भिगोई मेथी + सौंफ़ पानी — पाचन + शुगर नियंत्रण', tags: ['antiinflam', 'prebiotic'], p: 0 },
+      { emoji: '🥜', en: 'Soaked Almonds + Chia', hi: 'भीगे बादाम + चिया', desc_en: '8 almonds + 1 tbsp chia in water', desc_hi: '8 बादाम + 1 चम्मच चिया पानी में', tags: ['protein', 'fiber'], p: 8 }
     ],
     breakfast: [
-      { emoji: '🫓', en: 'Dhokla', hi: 'ढोकला', desc_en: 'Steamed fermented besan — light probiotic, Gujarati classic', desc_hi: 'भाप में पका फ़रमेंटेड बेसन — हल्का प्रोबायोटिक', tags: ['fermented', 'probiotic', 'protein'] },
-      { emoji: '🌶️', en: 'Green Chutney', hi: 'हरी चटनी', desc_en: 'Fresh coriander-mint chutney', desc_hi: 'ताज़ा धनिया-पुदीना चटनी', tags: ['antiinflam'] },
-      { emoji: '🫖', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'Ginger, cinnamon, cardamom', desc_hi: 'अदरक, दालचीनी, इलायची', tags: ['antiinflam'] }
+      { emoji: '🥣', en: 'Greek Yogurt Parfait', hi: 'ग्रीक योगर्ट पार्फ़े', desc_en: '200g Greek yogurt + granola (no sugar) + mixed berries + walnuts', desc_hi: '200g ग्रीक योगर्ट + ग्रेनोला + बेरी + अखरोट', tags: ['continental', 'probiotic', 'protein', 'prebiotic'], p: 24 },
+      { emoji: '🥑', en: 'Smashed Avo Toast', hi: 'एवोकाडो टोस्ट', desc_en: 'Sourdough with avocado, cherry tomatoes, hemp seeds, chili flakes', desc_hi: 'सावरडो — एवोकाडो, चेरी टमाटर, हेम्प सीड्स', tags: ['continental', 'fermented', 'fiber'], p: 10 }
     ],
     lunch: [
-      { emoji: '🍛', en: 'Masoor Dal', hi: 'मसूर दाल', desc_en: 'Red lentils with tomato, hing, jeera — quickest to digest', desc_hi: 'टमाटर, हींग, जीरा — सबसे जल्दी पचने वाली दाल', tags: ['protein', 'fiber'] },
-      { emoji: '🍚', en: 'Steamed Rice', hi: 'सादे चावल', desc_en: 'White basmati with ghee', desc_hi: 'घी वाले बासमती चावल', tags: ['ghee'] },
-      { emoji: '🥗', en: 'Gobhi Matar', hi: 'गोभी मटर', desc_en: 'Cauliflower & green peas with turmeric & ginger', desc_hi: 'हल्दी और अदरक के साथ गोभी मटर', tags: ['fiber', 'antiinflam'] },
-      { emoji: '🫓', en: 'Ragi Roti', hi: 'रागी रोटी', desc_en: 'Finger millet flatbread — calcium + iron rich', desc_hi: 'रागी रोटी — कैल्शियम + आयरन', tags: ['millet', 'fiber'] },
-      { emoji: '🍶', en: 'Dahi', hi: 'दही', desc_en: 'Homemade set curd', desc_hi: 'घर का जमा दही', tags: ['probiotic'] },
-      { emoji: '🥕', en: 'Gajar-Mooli Salad', hi: 'गाजर-मूली सलाद', desc_en: 'Carrot, radish, lemon, coriander', desc_hi: 'गाजर, मूली, नींबू, धनिया', tags: ['prebiotic', 'fiber'] }
+      { emoji: '🍛', en: 'Chole', hi: 'छोले', desc_en: 'Soaked chickpeas in onion-tomato gravy — 12g fiber per cup', desc_hi: 'भिगोए छोले — प्याज़-टमाटर ग्रेवी — 12g फाइबर प्रति कप', tags: ['protein', 'fiber', 'prebiotic'], p: 15 },
+      { emoji: '🫓', en: 'Bajra Roti', hi: 'बाजरा रोटी', desc_en: 'Pearl millet flatbread with ghee', desc_hi: 'घी लगी बाजरा रोटी', tags: ['millet', 'ghee', 'fiber'], p: 4 },
+      { emoji: '🥗', en: 'Palak Sabzi', hi: 'पालक सब्ज़ी', desc_en: 'Spinach with garlic, turmeric & ghee', desc_hi: 'लहसुन, हल्दी और घी वाला पालक', tags: ['antiinflam', 'ghee', 'fiber'], p: 4 },
+      { emoji: '🍶', en: 'Tadka Chaas', hi: 'तड़का छाछ', desc_en: 'Spiced buttermilk — jeera, ginger, curry leaves', desc_hi: 'जीरा, अदरक, करी पत्ता वाली छाछ', tags: ['probiotic', 'antiinflam'], p: 3 },
+      { emoji: '🥒', en: 'Kachumber Salad', hi: 'कचूम्बर सलाद', desc_en: 'Onion, tomato, cucumber, lemon', desc_hi: 'प्याज़, टमाटर, खीरा, नींबू', tags: ['prebiotic'], p: 1 }
     ],
     snack: [
-      { emoji: '☕', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'With ginger & tulsi', desc_hi: 'अदरक और तुलसी वाली', tags: ['antiinflam'] },
-      { emoji: '🫓', en: 'Upma', hi: 'उपमा', desc_en: 'Rava upma with vegetables, curry leaves, mustard & peanuts', desc_hi: 'सब्ज़ियाँ, करी पत्ता, राई और मूँगफली वाला रवा उपमा', tags: ['fiber'] },
-      { emoji: '🍊', en: 'Orange', hi: 'संतरा', desc_en: 'Eat whole — fiber lost in juicing', desc_hi: 'साबुत खाएँ — जूस में फाइबर खो जाता है', tags: ['fiber'] }
+      { emoji: '🫖', en: 'Ginger-Turmeric Tea', hi: 'अदरक-हल्दी चाय', desc_en: 'Anti-inflammatory herbal tea — no sugar', desc_hi: 'सूजन रोधी हर्बल चाय — बिना चीनी', tags: ['antiinflam'], p: 0 },
+      { emoji: '🧆', en: 'Hummus + Veggie Sticks', hi: 'हम्मस + सब्ज़ी स्टिक्स', desc_en: 'Homemade hummus with carrots, cucumber, bell pepper', desc_hi: 'घर का हम्मस — गाजर, खीरा, शिमला मिर्च', tags: ['continental', 'protein', 'prebiotic'], p: 8 },
+      { emoji: '🧀', en: 'Paneer + Black Pepper', hi: 'पनीर + काली मिर्च', desc_en: '80g paneer cubes', desc_hi: '80g पनीर', tags: ['protein'], p: 14 }
     ],
     dinner: [
-      { emoji: '🍛', en: 'Kadhi Pakora', hi: 'कढ़ी पकोड़ा', desc_en: 'Yogurt curry with besan fritters — fermented base, protein rich', desc_hi: 'दही की कढ़ी में बेसन पकोड़े — फ़रमेंटेड, प्रोटीन भरपूर', tags: ['probiotic', 'fermented', 'protein'] },
-      { emoji: '🍚', en: 'Steamed Rice', hi: 'सादे चावल', desc_en: 'Plain rice — promotes good sleep (Rujuta)', desc_hi: 'सादे चावल — अच्छी नींद लाते हैं (रुजुता)', tags: [] },
-      { emoji: '🥒', en: 'Pyaaz Salad', hi: 'प्याज़ सलाद', desc_en: 'Sliced onion with lemon & chili', desc_hi: 'नींबू और मिर्च वाला प्याज़', tags: ['prebiotic'] }
+      { emoji: '🍕', en: 'Sourdough Pizza', hi: 'सावरडो पिज़्ज़ा', desc_en: 'Sourdough base with roasted vegetables, mozzarella, olives — no refined flour', desc_hi: 'सावरडो बेस — भुनी सब्ज़ियाँ, मोज़रेला, जैतून', tags: ['continental', 'fermented', 'protein'], p: 20 },
+      { emoji: '🥗', en: 'Rocket-Walnut Salad', hi: 'रॉकेट-अखरोट सलाद', desc_en: 'Arugula, walnuts, cherry tomatoes, olive oil, balsamic', desc_hi: 'अरुगुला, अखरोट, चेरी टमाटर, ऑलिव ऑयल', tags: ['continental', 'fiber'], p: 5 },
+      { emoji: '🥒', en: 'Sauerkraut', hi: 'सॉरक्राउट', desc_en: 'Fermented cabbage side', desc_hi: 'फ़रमेंटेड पत्तागोभी', tags: ['fermented', 'probiotic'], p: 1 }
     ],
-    tip: { en: 'Dr. Dixa Bhavsar: Eat your largest meal at lunch when Agni (digestive fire) is strongest — aligned with the sun.', hi: 'डॉ. दीक्षा भावसार: सबसे बड़ा भोजन दोपहर को करें जब अग्नि सबसे तेज़ हो — सूरज के साथ।' }
+    tip: { en: 'Dr. Dixa Bhavsar: Eat your largest meal at lunch when Agni is strongest. Dinner should be light — your gut needs rest before sleep.', hi: 'डॉ. दीक्षा भावसार: दोपहर को सबसे ज़्यादा खाएँ जब अग्नि तेज़ हो। डिनर हल्का — गट को सोने से पहले आराम चाहिए।' },
+    dailyProtein: 117
   },
 
   // ===== FRIDAY =====
   {
     dawn: [
-      { emoji: '💧', en: 'Warm Turmeric-Ginger Water', hi: 'गर्म हल्दी-अदरक पानी', desc_en: 'Turmeric + dry ginger (saunth) + pepper + ghee', desc_hi: 'हल्दी + सौंठ + काली मिर्च + घी', tags: ['antiinflam', 'ghee'] },
-      { emoji: '🍌', en: 'Banana', hi: 'केला', desc_en: 'Prebiotic resistant starch — eat slightly underripe for max benefit', desc_hi: 'प्रीबायोटिक — थोड़ा कच्चा खाएँ ज़्यादा फ़ायदे के लिए', tags: ['prebiotic', 'fiber'] },
-      { emoji: '🥜', en: 'Soaked Pumpkin Seeds', hi: 'भीगे कद्दू के बीज', desc_en: 'Zinc + magnesium for gut lining repair', desc_hi: 'ज़िंक + मैग्नीशियम गट लाइनिंग रिपेयर', tags: ['protein'] }
+      { emoji: '💧', en: 'Warm Turmeric-Ginger Water', hi: 'गर्म हल्दी-अदरक पानी', desc_en: 'Turmeric + fresh ginger + pepper + ghee', desc_hi: 'हल्दी + ताज़ा अदरक + काली मिर्च + घी', tags: ['antiinflam', 'ghee'], p: 0 },
+      { emoji: '🥜', en: 'Soaked Mixed Seeds', hi: 'भीगे मिक्स बीज', desc_en: 'Sunflower + pumpkin + flax — soaked', desc_hi: 'सूरजमुखी + कद्दू + अलसी — भिगोए', tags: ['protein', 'fiber'], p: 8 }
     ],
     breakfast: [
-      { emoji: '🫓', en: 'Aloo Paratha', hi: 'आलू पराठा', desc_en: 'Whole wheat stuffed potato paratha with homemade white butter', desc_hi: 'सफ़ेद मक्खन के साथ आलू पराठा', tags: ['fiber'] },
-      { emoji: '🍶', en: 'Dahi', hi: 'दही', desc_en: 'Fresh curd — always pair paratha with probiotic', desc_hi: 'ताज़ा दही — पराठे के साथ हमेशा प्रोबायोटिक', tags: ['probiotic'] },
-      { emoji: '🌶️', en: 'Mango Pickle (Fermented)', hi: 'आम का अचार (खट्टा)', desc_en: 'Homemade fermented pickle — small amount', desc_hi: 'घर का खट्टा अचार — थोड़ा सा', tags: ['fermented', 'probiotic'] }
+      { emoji: '🫓', en: 'Ragi Dosa (3 pcs)', hi: 'रागी डोसा (3 पीस)', desc_en: 'Fermented finger millet dosa — calcium + iron + probiotic', desc_hi: 'फ़रमेंटेड रागी डोसा — कैल्शियम + आयरन + प्रोबायोटिक', tags: ['millet', 'fermented', 'probiotic'], p: 9 },
+      { emoji: '🧀', en: 'Paneer Bhurji', hi: 'पनीर भुर्जी', desc_en: '150g scrambled paneer with onion, tomato, green chili', desc_hi: '150g पनीर भुर्जी — प्याज़, टमाटर, हरी मिर्च', tags: ['protein'], p: 27 },
+      { emoji: '🌶️', en: 'Coconut Chutney', hi: 'नारियल चटनी', desc_en: 'Mustard seed & curry leaf tempering', desc_hi: 'राई और करी पत्ता तड़का', tags: ['antiinflam'], p: 2 }
     ],
     lunch: [
-      { emoji: '🍛', en: 'Chole', hi: 'छोले', desc_en: 'Soaked chickpeas in spiced gravy — 12g fiber per cup!', desc_hi: 'भिगोए छोले मसालेदार ग्रेवी में — एक कप में 12g फाइबर!', tags: ['protein', 'fiber', 'prebiotic'] },
-      { emoji: '🍚', en: 'Veg Pulao', hi: 'वेज पुलाव', desc_en: 'Basmati with seasonal vegetables, whole spices & ghee', desc_hi: 'मौसमी सब्ज़ियाँ, साबुत मसाले और घी वाला पुलाव', tags: ['ghee'] },
-      { emoji: '🥗', en: 'Methi Aloo', hi: 'मेथी आलू', desc_en: 'Fenugreek leaves with potato — anti-inflammatory powerhouse', desc_hi: 'मेथी पत्ती और आलू — सूजन रोधी ताक़त', tags: ['antiinflam', 'fiber'] },
-      { emoji: '🫓', en: 'Bajra Roti', hi: 'बाजरा रोटी', desc_en: 'Pearl millet with ghee', desc_hi: 'घी लगी बाजरा रोटी', tags: ['millet', 'ghee', 'fiber'] },
-      { emoji: '🥒', en: 'Boondi Raita', hi: 'बूँदी रायता', desc_en: 'Curd with boondi & roasted jeera', desc_hi: 'बूँदी और भुने जीरे वाला दही', tags: ['probiotic'] },
-      { emoji: '🧅', en: 'Kachumber', hi: 'कचूम्बर', desc_en: 'Onion, tomato, cucumber, lemon', desc_hi: 'प्याज़, टमाटर, खीरा, नींबू', tags: [] }
+      { emoji: '🥗', en: 'Buddha Bowl', hi: 'बुद्धा बाउल', desc_en: 'Brown rice + roasted sweet potato, chickpeas, avocado, tahini dressing', desc_hi: 'ब्राउन राइस + शकरकंद, छोले, एवोकाडो, ताहिनी', tags: ['continental', 'protein', 'fiber', 'prebiotic'], p: 18 },
+      { emoji: '🧆', en: 'Tempeh Strips', hi: 'टेम्पे स्ट्रिप्स', desc_en: '100g pan-seared tempeh — fermented soy protein bomb', desc_hi: '100g भुना टेम्पे — फ़रमेंटेड सोया प्रोटीन', tags: ['continental', 'fermented', 'protein'], p: 20 },
+      { emoji: '🥒', en: 'Kimchi', hi: 'किमची', desc_en: 'Fermented vegetables — probiotic side', desc_hi: 'फ़रमेंटेड सब्ज़ी — प्रोबायोटिक', tags: ['fermented', 'probiotic'], p: 1 }
     ],
     snack: [
-      { emoji: '☕', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'Cardamom & cinnamon', desc_hi: 'इलायची और दालचीनी', tags: ['antiinflam'] },
-      { emoji: '🧆', en: 'Besan Laddoo', hi: 'बेसन लड्डू', desc_en: 'Made with ghee & jaggery — wholesome, not processed sugar', desc_hi: 'घी और गुड़ से बना — पौष्टिक, प्रोसेस्ड शुगर नहीं', tags: ['ghee', 'protein'] },
-      { emoji: '🍇', en: 'Grapes', hi: 'अंगूर', desc_en: 'Seasonal fruit', desc_hi: 'मौसमी फल', tags: ['fiber'] }
+      { emoji: '☕', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'Ginger, cinnamon — no sugar', desc_hi: 'अदरक, दालचीनी — बिना चीनी', tags: ['antiinflam'], p: 0 },
+      { emoji: '🌱', en: 'Sprouted Chana Chaat', hi: 'अंकुरित चना चाट', desc_en: 'Sprouted black chickpeas with onion, tomato, lemon', desc_hi: 'अंकुरित काले चने — प्याज़, टमाटर, नींबू', tags: ['sprouted', 'protein', 'prebiotic'], p: 14 },
+      { emoji: '🥜', en: 'Trail Mix', hi: 'ट्रेल मिक्स', desc_en: 'Almonds, walnuts, pumpkin seeds, roasted chana — no sugar', desc_hi: 'बादाम, अखरोट, कद्दू बीज, भुने चने — बिना चीनी', tags: ['protein'], p: 10 }
     ],
     dinner: [
-      { emoji: '🍛', en: 'Moong Dal Soup', hi: 'मूँग दाल सूप', desc_en: 'Light soupy moong with turmeric, hing, ghee — gentle on gut', desc_hi: 'हल्की मूँग दाल — हल्दी, हींग, घी — पेट पर नर्म', tags: ['protein', 'ghee', 'antiinflam'] },
-      { emoji: '🫓', en: 'Phulka', hi: 'फुल्का', desc_en: 'Light puffed rotis (2-3)', desc_hi: 'हल्के फुल्के (2-3)', tags: [] },
-      { emoji: '🥗', en: 'Tamatar Chutney', hi: 'टमाटर चटनी', desc_en: 'Cooked tomato chutney with mustard & curry leaves', desc_hi: 'राई और करी पत्ता वाली टमाटर चटनी', tags: ['antiinflam'] }
+      { emoji: '🍛', en: 'Palak Tofu', hi: 'पालक टोफू', desc_en: '200g tofu in spinach gravy with garlic, turmeric & ghee', desc_hi: '200g टोफू पालक ग्रेवी में — लहसुन, हल्दी, घी', tags: ['protein', 'ghee', 'antiinflam'], p: 24 },
+      { emoji: '🫓', en: 'Jowar Roti', hi: 'ज्वार रोटी', desc_en: 'Sorghum flatbread with ghee', desc_hi: 'घी लगी ज्वार रोटी', tags: ['millet', 'ghee', 'fiber'], p: 4 },
+      { emoji: '🥒', en: 'Cucumber Raita', hi: 'खीरा रायता', desc_en: 'Curd with cucumber & roasted jeera', desc_hi: 'खीरा और भुने जीरे का रायता', tags: ['probiotic'], p: 4 }
     ],
-    tip: { en: 'Munmun Ganeriwal: Food diversity is essential — same few foods repeatedly will compromise your microbiome diversity.', hi: 'मुनमुन गनेरीवाल: खाने में विविधता ज़रूरी है — रोज़ वही खाना खाने से माइक्रोबायोम कमज़ोर होता है।' }
+    tip: { en: 'Rujuta Diwekar: 4 PM is the most important meal — not just chai-biscuit. Eat real food: sprouts, paneer, nuts. It decides if you binge at dinner.', hi: 'रुजुता दिवेकर: 4 बजे का खाना सबसे ज़रूरी — सिर्फ़ चाय-बिस्कुट नहीं। असली खाना खाओ — स्प्राउट्स, पनीर, मेवे।' },
+    dailyProtein: 141
   },
 
   // ===== SATURDAY =====
   {
     dawn: [
-      { emoji: '💧', en: 'Warm Cinnamon-Ginger Water', hi: 'गर्म दालचीनी-अदरक पानी', desc_en: 'Cinnamon stick + ginger boiled — anti-inflammatory, blood sugar support', desc_hi: 'दालचीनी + अदरक उबालकर — सूजन रोधी, शुगर नियंत्रण', tags: ['antiinflam'] },
-      { emoji: '🥭', en: 'Mango / Seasonal Fruit', hi: 'आम / मौसमी फल', desc_en: 'Eat local, hyper-seasonal fruit — your microbes know it', desc_hi: 'स्थानीय, मौसमी फल — आपके बैक्टीरिया इसे पहचानते हैं', tags: ['prebiotic', 'fiber'] },
-      { emoji: '🥜', en: 'Soaked Flax + Chia Seeds', hi: 'भीगे अलसी + चिया बीज', desc_en: '1 tsp each soaked — omega-3 + mucilage fiber', desc_hi: '1-1 चम्मच भिगोए — ओमेगा-3 + म्यूसिलेज फाइबर', tags: ['fiber', 'prebiotic'] }
+      { emoji: '💧', en: 'Warm Cinnamon-Ginger Water', hi: 'गर्म दालचीनी-अदरक पानी', desc_en: 'Cinnamon stick + ginger boiled — anti-inflammatory', desc_hi: 'दालचीनी + अदरक उबालकर — सूजन रोधी', tags: ['antiinflam'], p: 0 },
+      { emoji: '🥜', en: 'Soaked Almonds', hi: 'भीगे बादाम', desc_en: '10 almonds soaked overnight', desc_hi: '10 बादाम रात भर भिगोए', tags: ['protein'], p: 7 }
     ],
     breakfast: [
-      { emoji: '🫓', en: 'Methi Thepla', hi: 'मेथी थेपला', desc_en: 'Gujarati fenugreek flatbread with curd — anti-inflammatory', desc_hi: 'गुजराती मेथी थेपला दही के साथ — सूजन रोधी', tags: ['antiinflam', 'fiber'] },
-      { emoji: '🍶', en: 'Dahi', hi: 'दही', desc_en: 'Set curd with a pinch of sugar', desc_hi: 'चुटकी चीनी वाला जमा दही', tags: ['probiotic'] },
-      { emoji: '🥒', en: 'Mixed Pickle', hi: 'मिक्स अचार', desc_en: 'Homemade fermented pickle', desc_hi: 'घर का खट्टा अचार', tags: ['fermented', 'probiotic'] }
+      { emoji: '🥞', en: 'Savoury Oat Pancakes', hi: 'नमकीन ओट पैनकेक', desc_en: 'Oat flour + besan pancakes with spinach, onion — no sugar', desc_hi: 'ओट + बेसन पैनकेक — पालक, प्याज़ — बिना चीनी', tags: ['continental', 'protein', 'fiber'], p: 16 },
+      { emoji: '🥑', en: 'Guacamole', hi: 'गुआकामोले', desc_en: 'Avocado, onion, tomato, lemon, cilantro', desc_hi: 'एवोकाडो, प्याज़, टमाटर, नींबू, धनिया', tags: ['continental', 'fiber'], p: 3 },
+      { emoji: '🍶', en: 'Kefir', hi: 'कीफ़िर', desc_en: '200ml plain kefir — 12+ probiotic strains', desc_hi: '200ml प्लेन कीफ़िर — 12+ प्रोबायोटिक', tags: ['probiotic', 'protein', 'continental'], p: 8 }
     ],
     lunch: [
-      { emoji: '🍛', en: 'Lobia Masala', hi: 'लोबिया मसाला', desc_en: 'Black-eyed peas curry — soaked overnight, high fiber + protein', desc_hi: 'रात भर भिगोई लोबिया — उच्च फाइबर + प्रोटीन', tags: ['protein', 'fiber', 'prebiotic'] },
-      { emoji: '🍚', en: 'Ragi Mudde / Ragi Balls', hi: 'रागी मुड्डे', desc_en: 'South Indian ragi balls — 11g fiber per 100g, calcium rich', desc_hi: 'दक्षिण भारतीय रागी बॉल — 11g फाइबर, कैल्शियम', tags: ['millet', 'fiber'] },
-      { emoji: '🥗', en: 'Karela Sabzi', hi: 'करेला सब्ज़ी', desc_en: 'Bitter gourd with onion — bitter taste supports liver & gut', desc_hi: 'प्याज़ के साथ करेला — कड़वा स्वाद लिवर और गट के लिए', tags: ['fiber', 'antiinflam'] },
-      { emoji: '🫓', en: 'Wheat Roti', hi: 'गेहूँ रोटी', desc_en: 'With ghee', desc_hi: 'घी के साथ', tags: ['ghee'] },
-      { emoji: '🍶', en: 'Chaas', hi: 'छाछ', desc_en: 'Spiced buttermilk with lunch', desc_hi: 'दोपहर की मसाला छाछ', tags: ['probiotic'] },
-      { emoji: '🥕', en: 'Carrot Raita', hi: 'गाजर रायता', desc_en: 'Grated carrot in curd with jeera', desc_hi: 'कसी गाजर जीरा दही में', tags: ['probiotic', 'prebiotic'] }
+      { emoji: '🥗', en: 'Quinoa Tabbouleh', hi: 'क्विनोआ तब्बूलेह', desc_en: 'Quinoa with parsley, mint, tomato, cucumber, lemon-olive oil', desc_hi: 'क्विनोआ — अजमोद, पुदीना, टमाटर, खीरा, नींबू-ऑलिव ऑयल', tags: ['continental', 'protein', 'fiber'], p: 9 },
+      { emoji: '🧀', en: 'Grilled Halloumi', hi: 'ग्रिल्ड हल्लौमी', desc_en: '120g grilled halloumi cheese with za\'atar & lemon', desc_hi: '120g ग्रिल्ड हल्लौमी — ज़ातार और नींबू', tags: ['continental', 'protein'], p: 24 },
+      { emoji: '🧆', en: 'Falafel (3 pcs)', hi: 'फ़लाफ़ेल (3 पीस)', desc_en: 'Baked chickpea falafel', desc_hi: 'बेक्ड चने की फ़लाफ़ेल', tags: ['continental', 'protein', 'fiber'], p: 10 },
+      { emoji: '🫒', en: 'Hummus', hi: 'हम्मस', desc_en: 'With olive oil & paprika', desc_hi: 'ऑलिव ऑयल और पैप्रिका', tags: ['continental', 'protein'], p: 5 },
+      { emoji: '🥒', en: 'Pickled Vegetables', hi: 'अचार सब्ज़ी', desc_en: 'Quick-pickled carrot, radish, jalapeño', desc_hi: 'अचारी गाजर, मूली, जालापीनो', tags: ['fermented'], p: 0 }
     ],
     snack: [
-      { emoji: '🫖', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'Weekend special — with elaichi', desc_hi: 'वीकेंड स्पेशल — इलायची वाली', tags: ['antiinflam'] },
-      { emoji: '🌱', en: 'Chana Chaat', hi: 'चना चाट', desc_en: 'Soaked kala chana with onion, tomato, green chutney & lemon', desc_hi: 'भिगोए काले चने — प्याज़, टमाटर, चटनी, नींबू', tags: ['protein', 'fiber', 'prebiotic'] },
-      { emoji: '🥥', en: 'Coconut Barfi', hi: 'नारियल बर्फ़ी', desc_en: 'Homemade with jaggery — small piece', desc_hi: 'गुड़ से बनी — छोटा टुकड़ा', tags: [] }
+      { emoji: '☕', en: 'Espresso', hi: 'एस्प्रेसो', desc_en: 'Double shot — no sugar, no milk', desc_hi: 'डबल शॉट — बिना चीनी, बिना दूध', tags: ['continental'], p: 0 },
+      { emoji: '🥙', en: 'Tofu Lettuce Wraps', hi: 'टोफू लेट्यूस रैप', desc_en: '150g spiced tofu in lettuce cups with peanut sauce', desc_hi: 'लेट्यूस में 150g मसालेदार टोफू — पीनट सॉस', tags: ['continental', 'protein'], p: 18 },
+      { emoji: '🍈', en: 'Guava', hi: 'अमरूद', desc_en: '9g fiber per fruit — eat with seeds', desc_hi: '9g फाइबर — बीज सहित खाएँ', tags: ['fiber', 'prebiotic'], p: 1 }
     ],
     dinner: [
-      { emoji: '🍛', en: 'Paneer Bhurji', hi: 'पनीर भुर्जी', desc_en: 'Scrambled paneer with capsicum, onion, tomato & turmeric', desc_hi: 'शिमला मिर्च, प्याज़, टमाटर, हल्दी वाला पनीर भुर्जी', tags: ['protein', 'antiinflam'] },
-      { emoji: '🫓', en: 'Jowar Roti', hi: 'ज्वार रोटी', desc_en: 'Sorghum flatbread with ghee', desc_hi: 'घी लगी ज्वार रोटी', tags: ['millet', 'ghee', 'fiber'] },
-      { emoji: '🥗', en: 'Kakdi Raita', hi: 'ककड़ी रायता', desc_en: 'Cucumber yogurt', desc_hi: 'ककड़ी रायता', tags: ['probiotic'] }
+      { emoji: '🥣', en: 'Thai Coconut Soup', hi: 'थाई नारियल सूप', desc_en: 'Coconut milk, galangal, lemongrass, mushroom, tofu — Tom Kha style', desc_hi: 'नारियल दूध, गलंगल, लेमनग्रास, मशरूम, टोफू', tags: ['continental', 'protein', 'antiinflam'], p: 14 },
+      { emoji: '🍚', en: 'Steamed Jasmine Rice', hi: 'जैस्मिन चावल', desc_en: 'Small portion with ghee', desc_hi: 'घी के साथ छोटी मात्रा', tags: ['ghee'], p: 3 },
+      { emoji: '🥗', en: 'Thai Papaya Salad', hi: 'थाई पपीता सलाद', desc_en: 'Green papaya, peanuts, tomato, chili-lime dressing', desc_hi: 'कच्चा पपीता, मूँगफली, टमाटर, मिर्च-नींबू', tags: ['continental', 'prebiotic'], p: 4 }
     ],
-    tip: { en: 'Ryan Fernando: Indian guts are dominated by Prevotella bacteria which thrive on complex carbs & plant fibers from lentils, millets & rice.', hi: 'रयान फ़र्नांडो: भारतीय गट में प्रीवोटेला बैक्टीरिया होते हैं जो दालों, बाजरा और चावल के जटिल कार्ब्स पर पनपते हैं।' }
+    tip: { en: 'Dr. Megan Rossi: Aim for 30+ different plant foods per week. Each herb and spice counts as 0.25 points. Indian cooking naturally hits this easily.', hi: 'डॉ. मेगन रोसी: हफ़्ते में 30+ अलग पौधे खाएँ। हर मसाला 0.25 अंक। भारतीय खाना आसानी से पहुँचता है।' },
+    dailyProtein: 122
   },
 
   // ===== SUNDAY =====
   {
     dawn: [
-      { emoji: '💧', en: 'Warm Turmeric Water', hi: 'गर्म हल्दी पानी', desc_en: 'Golden milk base — turmeric, pepper, ghee in warm water', desc_hi: 'गोल्डन मिल्क — हल्दी, काली मिर्च, घी गर्म पानी में', tags: ['antiinflam', 'ghee'] },
-      { emoji: '🍈', en: 'Fruit Chaat', hi: 'फ्रूट चाट', desc_en: 'Mixed seasonal fruits with chaat masala, black salt & lemon', desc_hi: 'चाट मसाला, काला नमक और नींबू वाले मौसमी फल', tags: ['prebiotic', 'fiber'] },
-      { emoji: '🥜', en: 'Soaked Almonds + Cashews', hi: 'भीगे बादाम + काजू', desc_en: 'Sunday special — extra nuts', desc_hi: 'रविवार स्पेशल — ज़्यादा मेवे', tags: ['protein'] }
+      { emoji: '💧', en: 'Warm Turmeric Water', hi: 'गर्म हल्दी पानी', desc_en: 'Sunday reset — turmeric, pepper, ghee, warm water', desc_hi: 'रविवार रीसेट — हल्दी, काली मिर्च, घी, गर्म पानी', tags: ['antiinflam', 'ghee'], p: 0 },
+      { emoji: '🥜', en: 'Soaked Almonds + Walnuts', hi: 'भीगे बादाम + अखरोट', desc_en: '8 almonds + 4 walnut halves', desc_hi: '8 बादाम + 4 अखरोट', tags: ['protein'], p: 7 }
     ],
     breakfast: [
-      { emoji: '🫓', en: 'Gobhi Paratha', hi: 'गोभी पराठा', desc_en: 'Cauliflower stuffed paratha with white makkhan', desc_hi: 'सफ़ेद मक्खन के साथ गोभी पराठा', tags: ['fiber'] },
-      { emoji: '🥛', en: 'Mango Lassi', hi: 'आम लस्सी', desc_en: 'Thick yogurt-mango shake — probiotic + prebiotic', desc_hi: 'गाढ़ी दही-आम लस्सी — प्रोबायोटिक + प्रीबायोटिक', tags: ['probiotic', 'prebiotic'] },
-      { emoji: '🌶️', en: 'Achaar + Dahi', hi: 'अचार + दही', desc_en: 'Fermented pickle with fresh curd', desc_hi: 'खट्टा अचार ताज़े दही के साथ', tags: ['fermented', 'probiotic'] }
+      { emoji: '🥣', en: 'Protein Smoothie Bowl', hi: 'प्रोटीन स्मूदी बाउल', desc_en: 'Banana, spinach, peanut butter, protein powder, topped with seeds & berries', desc_hi: 'केला, पालक, पीनट बटर, प्रोटीन पाउडर, बीज और बेरी', tags: ['continental', 'protein', 'prebiotic'], p: 32 },
+      { emoji: '🥑', en: 'Avocado-Tomato Toast', hi: 'एवोकाडो-टमाटर टोस्ट', desc_en: 'Sourdough with avocado, roasted tomatoes, hemp seeds', desc_hi: 'सावरडो — एवोकाडो, भुने टमाटर, हेम्प सीड्स', tags: ['continental', 'fermented', 'fiber'], p: 10 }
     ],
     lunch: [
-      { emoji: '🍛', en: 'Dal Makhani', hi: 'दाल मख़नी', desc_en: 'Slow-cooked black lentils + rajma in ghee & tomato — Sunday special', desc_hi: 'धीमी आँच पर पकी काली दाल + राजमा — रविवार स्पेशल', tags: ['protein', 'fiber', 'ghee'] },
-      { emoji: '🍚', en: 'Veg Biryani', hi: 'वेज बिरयानी', desc_en: 'Layered basmati with seasonal vegetables, whole spices, saffron', desc_hi: 'मौसमी सब्ज़ी, साबुत मसाले, केसर वाली दम बिरयानी', tags: ['fiber'] },
-      { emoji: '🥒', en: 'Pudina Raita', hi: 'पुदीना रायता', desc_en: 'Mint curd — digestive & probiotic', desc_hi: 'पुदीना दही — पाचक और प्रोबायोटिक', tags: ['probiotic'] },
-      { emoji: '🥗', en: 'Mixed Green Salad', hi: 'हरा सलाद', desc_en: 'Lettuce, cucumber, carrot, radish, lemon', desc_hi: 'सलाद पत्ता, खीरा, गाजर, मूली, नींबू', tags: ['fiber', 'prebiotic'] },
-      { emoji: '🍮', en: 'Kheer (Small Bowl)', hi: 'खीर (छोटी कटोरी)', desc_en: 'Rice pudding with cardamom, saffron & pistachios — Sunday treat', desc_hi: 'इलायची, केसर और पिस्ता वाली खीर — रविवार ट्रीट', tags: [] }
+      { emoji: '🍛', en: 'Dal Makhani', hi: 'दाल मख़नी', desc_en: 'Slow-cooked black lentils + rajma with ghee — no cream', desc_hi: 'धीमी आँच काली दाल + राजमा — घी, बिना क्रीम', tags: ['protein', 'fiber', 'ghee'], p: 14 },
+      { emoji: '🍚', en: 'Jeera Rice', hi: 'जीरा चावल', desc_en: 'Basmati with cumin & ghee', desc_hi: 'जीरा और घी वाले बासमती', tags: ['ghee'], p: 4 },
+      { emoji: '🧀', en: 'Palak Paneer', hi: 'पालक पनीर', desc_en: '150g paneer in spinach — turmeric, garlic, ghee', desc_hi: '150g पनीर पालक में — हल्दी, लहसुन, घी', tags: ['protein', 'ghee', 'antiinflam'], p: 27 },
+      { emoji: '🫓', en: 'Roti', hi: 'रोटी', desc_en: 'Whole wheat phulka with ghee', desc_hi: 'घी लगी गेहूँ फुल्का', tags: ['ghee'], p: 3 },
+      { emoji: '🍶', en: 'Boondi Raita', hi: 'बूँदी रायता', desc_en: 'Curd with boondi & roasted jeera', desc_hi: 'बूँदी और भुने जीरे का दही', tags: ['probiotic'], p: 4 },
+      { emoji: '🥒', en: 'Kachumber', hi: 'कचूम्बर', desc_en: 'Onion, tomato, cucumber, lemon', desc_hi: 'प्याज़, टमाटर, खीरा, नींबू', tags: ['prebiotic'], p: 1 }
     ],
     snack: [
-      { emoji: '☕', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'Sunday chai with family', desc_hi: 'रविवार की परिवार वाली चाय', tags: ['antiinflam'] },
-      { emoji: '🫓', en: 'Aloo Tikki', hi: 'आलू टिक्की', desc_en: 'Crispy potato patties with tamarind & green chutney', desc_hi: 'इमली और हरी चटनी के साथ आलू टिक्की', tags: [] },
-      { emoji: '🌰', en: 'Gond Laddoo', hi: 'गोंद लड्डू', desc_en: 'Edible gum laddoo with ghee, nuts & jaggery — traditional superfood', desc_hi: 'घी, मेवे और गुड़ वाला गोंद लड्डू — पारंपरिक सुपरफ़ूड', tags: ['ghee', 'protein'] }
+      { emoji: '🫖', en: 'Masala Chai', hi: 'मसाला चाय', desc_en: 'Sunday chai — ginger, cardamom, no sugar', desc_hi: 'रविवार चाय — अदरक, इलायची, बिना चीनी', tags: ['antiinflam'], p: 0 },
+      { emoji: '🌱', en: 'Sprouted Moong Chaat', hi: 'अंकुरित मूँग चाट', desc_en: 'Sprouted moong with onion, tomato, lemon, chaat masala', desc_hi: 'अंकुरित मूँग — प्याज़, टमाटर, नींबू', tags: ['sprouted', 'protein', 'prebiotic'], p: 12 },
+      { emoji: '🧀', en: 'Paneer Cubes', hi: 'पनीर', desc_en: '80g with black pepper & rock salt', desc_hi: '80g — काली मिर्च और सेंधा नमक', tags: ['protein'], p: 14 }
     ],
     dinner: [
-      { emoji: '🍛', en: 'Khichdi', hi: 'खिचड़ी', desc_en: 'Sunday reset — moong dal + rice with ghee, turmeric & hing', desc_hi: 'रविवार रीसेट — मूँग दाल + चावल, घी, हल्दी, हींग', tags: ['protein', 'ghee', 'antiinflam'] },
-      { emoji: '🥒', en: 'Kaddu Sabzi', hi: 'कद्दू सब्ज़ी', desc_en: 'Sweet pumpkin with jeera — prebiotic, beta-carotene', desc_hi: 'जीरा वाला मीठा कद्दू — प्रीबायोटिक, बीटा-कैरोटीन', tags: ['prebiotic', 'fiber'] },
-      { emoji: '🍶', en: 'Chaas', hi: 'छाछ', desc_en: 'End the week with probiotic buttermilk', desc_hi: 'हफ़्ता प्रोबायोटिक छाछ से ख़त्म करें', tags: ['probiotic'] }
+      { emoji: '🍝', en: 'Whole Wheat Arrabbiata', hi: 'होल व्हीट अर्राबियाटा', desc_en: 'Spicy tomato sauce, garlic, chili, basil on whole wheat penne', desc_hi: 'मसालेदार टमाटर, लहसुन, मिर्च, तुलसी — होल व्हीट पेने', tags: ['continental', 'fiber', 'antiinflam'], p: 10 },
+      { emoji: '🧀', en: 'Grilled Paneer Steak', hi: 'ग्रिल्ड पनीर स्टेक', desc_en: '120g thick paneer slab with herbs, olive oil, roasted vegetables', desc_hi: '120g मोटा पनीर — हर्ब्स, ऑलिव ऑयल, भुनी सब्ज़ियाँ', tags: ['continental', 'protein'], p: 22 },
+      { emoji: '🥒', en: 'Sauerkraut', hi: 'सॉरक्राउट', desc_en: 'End the week with probiotics', desc_hi: 'हफ़्ता प्रोबायोटिक से ख़त्म करें', tags: ['fermented', 'probiotic'], p: 1 }
     ],
-    tip: { en: 'Luke Coutinho: End Sunday with khichdi — the ultimate gut reset. Simple, healing, and prepares your gut for the week ahead.', hi: 'ल्यूक कॉटिन्हो: रविवार खिचड़ी से ख़त्म करें — गट रीसेट। सरल, उपचारक, अगले हफ़्ते के लिए पेट तैयार।' }
+    tip: { en: 'Luke Coutinho: Continental food done right is gut-friendly too — sourdough, fermented sides, olive oil, herbs. Avoid refined flour & sugar, that\'s it.', hi: 'ल्यूक कॉटिन्हो: सही तरीके से बना कॉन्टिनेंटल खाना भी गट-फ्रेंडली है — सावरडो, फ़रमेंटेड, ऑलिव ऑयल। बस मैदा और चीनी से बचें।' },
+    dailyProtein: 161
   }
 ];
 
-// ===================== PLANT COUNTER =====================
-function countPlants() {
+// ===================== STATS =====================
+function calcStats() {
   const plants = new Set();
+  let fermented = 0;
+  let totalProtein = 0;
+
   menu.forEach(day => {
-    Object.values(day).forEach(items => {
-      if (!Array.isArray(items)) return;
-      items.forEach(item => {
-        // Add the main ingredient as a plant
+    totalProtein += (day.dailyProtein || 0);
+    ['dawn','breakfast','lunch','snack','dinner'].forEach(meal => {
+      if (!day[meal]) return;
+      day[meal].forEach(item => {
         plants.add(item.en);
+        if (item.tags.includes('fermented') || item.tags.includes('probiotic')) fermented++;
       });
     });
   });
-  // Add spices that appear in descriptions (counted at 0.25 each per Dr. Rossi)
-  const spices = ['turmeric','ginger','cumin','cinnamon','cardamom','hing','ajwain','saunf','black pepper','coriander','mint','curry leaves','mustard seeds','fenugreek','tulsi','lemongrass','tamarind','saffron'];
-  const spicePoints = spices.length * 0.25;
-  return Math.round(plants.size + spicePoints);
+
+  const spices = ['turmeric','ginger','cumin','cinnamon','cardamom','hing','ajwain','saunf','black pepper','coriander','mint','curry leaves','mustard seeds','fenugreek','tulsi','lemongrass','basil','oregano','thyme','za\'atar','paprika','chili'];
+  const plantCount = Math.round(plants.size + spices.length * 0.25);
+  const avgProtein = Math.round(totalProtein / 7);
+
+  document.getElementById('plantCount').textContent = plantCount;
+  document.getElementById('proteinCount').textContent = avgProtein + 'g';
+  document.getElementById('fermentedCount').textContent = fermented;
 }
 
 // ===================== UI =====================
@@ -644,7 +578,6 @@ function buildTabs() {
   const container = document.getElementById('dayTabs');
   const today = new Date().getDay();
   currentDay = today === 0 ? 6 : today - 1;
-
   container.innerHTML = days.map((d, i) => `
     <button class="day-tab ${i === currentDay ? 'active' : ''}" onclick="selectDay(${i})">
       ${d.emoji} <span data-en="${d.en}" data-hi="${d.hi}">${currentLang === 'en' ? d.en : d.hi}</span>
@@ -662,7 +595,8 @@ function renderDayView() {
   const dayMenu = menu[currentDay];
   const dayName = currentLang === 'en' ? days[currentDay].en : days[currentDay].hi;
 
-  let html = `<h2 style="text-align:center;color:var(--saffron);margin-bottom:16px;font-size:20px;">${days[currentDay].emoji} ${dayName}</h2>`;
+  let html = `<h2 style="text-align:center;color:var(--saffron);margin-bottom:4px;font-size:20px;">${days[currentDay].emoji} ${dayName}</h2>`;
+  html += `<p style="text-align:center;font-size:13px;color:#1565C0;font-weight:700;margin-bottom:14px;">${currentLang === 'en' ? 'Daily Protein' : 'दैनिक प्रोटीन'}: ~${dayMenu.dailyProtein}g</p>`;
   html += '<div class="meal-grid">';
 
   const mealKeys = ['dawn', 'breakfast', 'lunch', 'snack', 'dinner'];
@@ -670,10 +604,12 @@ function renderDayView() {
     const items = dayMenu[mealKey];
     if (!items) continue;
     const label = mealLabels[mealKey];
+    const mealProtein = items.reduce((s, i) => s + (i.p || 0), 0);
     html += `
       <div class="meal-card">
         <div class="meal-card-header ${label.headerClass}">
           ${currentLang === 'en' ? label.en : label.hi}
+          <span class="protein-badge">${mealProtein}g protein</span>
           <span class="time">${label.time}</span>
         </div>
         <div class="meal-items">
@@ -681,12 +617,15 @@ function renderDayView() {
             <div class="meal-item">
               <div class="item-emoji">${item.emoji}</div>
               <div class="item-details">
-                <div class="item-name">${currentLang === 'en' ? item.en : item.hi}</div>
+                <div class="item-name">
+                  ${currentLang === 'en' ? item.en : item.hi}
+                  ${item.p ? `<span class="prot">${item.p}g</span>` : ''}
+                </div>
                 <div class="item-desc">${currentLang === 'en' ? item.desc_en : item.desc_hi}</div>
                 <div class="item-tags">
                   ${item.tags.map(t => {
                     const lbl = tagLabels[t];
-                    return `<span class="tag tag-${t}">${currentLang === 'en' ? lbl.en : lbl.hi}</span>`;
+                    return lbl ? `<span class="tag tag-${t}">${currentLang === 'en' ? lbl.en : lbl.hi}</span>` : '';
                   }).join('')}
                 </div>
               </div>
@@ -696,14 +635,10 @@ function renderDayView() {
       </div>
     `;
   }
-
   html += '</div>';
-
-  // Expert tip
   if (dayMenu.tip) {
     html += `<div class="expert-tip"><strong>${currentLang === 'en' ? 'Expert Tip:' : 'एक्सपर्ट टिप:'}</strong> ${currentLang === 'en' ? dayMenu.tip.en : dayMenu.tip.hi}</div>`;
   }
-
   document.getElementById('dayContent').innerHTML = html;
 }
 
@@ -717,10 +652,8 @@ function renderWeekView() {
     html += `<th class="${colClass}">${currentLang === 'en' ? label.en : label.hi}</th>`;
   });
   html += '</tr></thead><tbody>';
-
   days.forEach((day, di) => {
-    html += `<tr>`;
-    html += `<td>${day.emoji} ${currentLang === 'en' ? day.en : day.hi}</td>`;
+    html += `<tr><td>${day.emoji} ${currentLang === 'en' ? day.en : day.hi}<br><span style="font-size:9px;color:#1565C0;">${menu[di].dailyProtein}g</span></td>`;
     meals.forEach(m => {
       html += '<td>';
       if (menu[di][m]) {
@@ -732,14 +665,12 @@ function renderWeekView() {
     });
     html += '</tr>';
   });
-
   html += '</tbody></table>';
   document.getElementById('weekContent').innerHTML = html;
 }
 
 function renderPrinciples() {
-  const grid = document.getElementById('principlesGrid');
-  grid.innerHTML = principles.map(p => `
+  document.getElementById('principlesGrid').innerHTML = principles.map(p => `
     <div class="principle-card">
       <div class="p-title">${currentLang === 'en' ? p.en : p.hi}</div>
       <div class="p-desc">${currentLang === 'en' ? p.desc_en : p.desc_hi}</div>
@@ -769,19 +700,10 @@ function toggleLang() {
   if (currentView === 'week') renderWeekView();
 }
 
-function updatePlantCounter() {
-  const count = countPlants();
-  document.getElementById('plantCount').textContent = count;
-  const pct = Math.min(100, (count / 30) * 100);
-  document.getElementById('plantFill').style.width = pct + '%';
-}
-
-// Init
 buildTabs();
 renderDayView();
 renderPrinciples();
-updatePlantCounter();
+calcStats();
 </script>
-
 </body>
 </html>
